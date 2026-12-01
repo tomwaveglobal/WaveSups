@@ -1,0 +1,114 @@
+{%- comment -%}
+  Pre-order date as a cart line item property, so it shows in the cart,
+  at checkout and in the order (and the order confirmation email).
+
+  Reads the same market-aware variant metafield the PDP pre-order message
+  uses: custom.pre_order_date_{uk|eu|usa}. The value is printed with the
+  leading "Pre-order | Ships" wording removed, dates verbatim (markets mix
+  d/m/y and m/d/y, so never reformat).
+
+  The property name is the sentence STOQ used to write, so the order
+  confirmation template (which matches a property name containing
+  "pre-order") keeps picking it up. If an app still writes its own
+  pre-order property into the form, ours stands down to avoid a duplicate.
+
+  Must be rendered inside the product <form>.
+
+  @param product - product object
+{%- endcomment -%}
+{%- liquid
+  case localization.market.metafields.country.code
+    when 'EU'
+      assign po_key = 'pre_order_date_eu'
+    when 'US'
+      assign po_key = 'pre_order_date_usa'
+    else
+      assign po_key = 'pre_order_date_uk'
+  endcase
+-%}
+<input
+  type="hidden"
+  name="properties[This item is on pre-order with an expected delivery date of]"
+  value=""
+  data-pre-order-property
+  disabled
+>
+<script type="application/json" data-pre-order-property-map>
+  {
+  {%- for v in product.variants -%}
+    {%- assign po = v.metafields.custom[po_key] | strip -%}
+    "{{ v.id }}": {{ po | json }}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  }
+</script>
+<script>
+  (function () {
+    if (window.__preOrderLineProperty) {
+      window.__preOrderLineProperty.scan();
+      return;
+    }
+
+    function clean(s) {
+      return String(s || '')
+        .trim()
+        .replace(/^pre[\s-]?order\s*[|·:\-–]?\s*/i, '')
+        .replace(/^ships?\s*[|·:\-–]?\s*/i, '')
+        .trim();
+    }
+
+    function sync(form) {
+      var input = form.querySelector('[data-pre-order-property]');
+      var mapEl = form.querySelector('[data-pre-order-property-map]');
+      var idEl = form.querySelector('[name="id"]');
+      if (!input || !mapEl || !idEl) return;
+
+      var map;
+      try { map = JSON.parse(mapEl.textContent); } catch (e) { return; }
+      var date = clean(map[idEl.value]);
+
+      // Another app (STOQ, Restock Rocket) already writing a pre-order property?
+      var other = Array.prototype.some.call(
+        form.querySelectorAll('[name^="properties["]'),
+        function (el) {
+          return el !== input && !el.disabled && el.value && /pre-?order/i.test(el.name);
+        }
+      );
+
+      input.value = date;
+      input.disabled = !date || other;
+    }
+
+    function formOf(target) {
+      return target && target.closest ? target.closest('form') : null;
+    }
+
+    function scan() {
+      document.querySelectorAll('form [data-pre-order-property]').forEach(function (input) {
+        sync(input.form || formOf(input));
+      });
+    }
+
+    function onEvent(e) {
+      var form = e.target && e.target.tagName === 'FORM' ? e.target : formOf(e.target);
+      if (form && form.querySelector('[data-pre-order-property]')) sync(form);
+    }
+
+    // Variant switches (theme + Picker V2 both fire variant:change on the form and
+    // change on [name="id"]); submit/click in capture phase so the value is right
+    // before the theme's product-form or Shop Pay's buy-now reads the form.
+    document.addEventListener('variant:change', onEvent, true);
+    document.addEventListener('change', onEvent, true);
+    document.addEventListener('submit', onEvent, true);
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest && e.target.closest('button, [role="button"], shopify-buy-it-now-button, .shopify-payment-button');
+      if (btn) onEvent({ target: btn });
+    }, true);
+
+    window.__preOrderLineProperty = { scan: scan };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', scan);
+    } else {
+      scan();
+    }
+  })();
+</script>

@@ -56,6 +56,7 @@
     is: 'product-form'
   -%}
     <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" disabled />
+    {%- render 'pre-order-line-property', product: product -%}
 
     {%- liquid
       if gift_card_recipient_feature_active
