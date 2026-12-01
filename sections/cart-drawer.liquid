@@ -172,7 +172,18 @@
                                   {%- endfor -%}
                                 {%- endunless -%}
         
+                                {%- assign pre_order_shown = false -%}
                                 {%- for property in item.properties -%}
+                                  {%- assign property_name_down = property.first | downcase -%}
+                                  {%- if property_name_down contains 'pre-order' or property_name_down contains 'preorder' -%}
+                                    {%- if property.last != blank and pre_order_shown == false -%}
+                                      <div class="text-xs text-opacity leading-tight">
+                                        <dt class="inline font-medium">Pre-order:&nbsp;</dt>
+                                        <dd class="inline">est. delivery {{ property.last }}</dd>
+                                      </div>
+                                      {%- assign pre_order_shown = true -%}
+                                    {%- endif -%}
+                                  {%- else -%}
                                   {%- assign property_first_char = property.first | slice: 0 -%}
                                   {%- if property.last != blank and property_first_char != '_' -%}
                                     <div class="text-xs text-opacity leading-tight">
@@ -188,10 +199,13 @@
                                       </dd>
                                     </div>
                                   {%- endif -%}
+                                  {%- endif -%}
                                 {%- endfor -%}
                               </dl>
         
-                              {%- if item.selling_plan_allocation != null -%}
+                              {%- assign plan_name_down = item.selling_plan_allocation.selling_plan.name | downcase -%}
+                              {%- assign show_plan_name = true -%}{%- if pre_order_shown and plan_name_down contains 'pre' -%}{%- assign show_plan_name = false -%}{%- endif -%}
+{%- if item.selling_plan_allocation != null and show_plan_name -%}
                                 <p class="text-xs text-opacity">{{ item.selling_plan_allocation.selling_plan.name }}</p>
                               {%- endif -%}
                             {%- endif -%}
