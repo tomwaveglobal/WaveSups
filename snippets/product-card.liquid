@@ -297,7 +297,41 @@
         <div class="product-card__top w-full">
           <span class="sr-only">{{ 'general.accessibility.vendor' | t }}</span>
           {% if product.metafields.product_card_overwrite.vendor != blank %}
-              <span class="caption reversed-link uppercase leading-none tracking-widest">{{ product.metafields.product_card_overwrite.vendor | escape }}</span>
+            {%- comment -%}
+              Series label ("Eco Foam Series", "iSUP Series") links to its range collection.
+              1. Series whose collection is named differently are mapped here by handle (series name -> collection).
+              2. Otherwise: this product's collection whose title contains the series name without "Series",
+                 shortest title wins ("Eco Foam" -> Foam Hot Tubs, "Inflatable" -> Inflatable Hot Tubs).
+              No match leaves it as plain text, so it never links somewhere wrong.
+            {%- endcomment -%}
+            {%- liquid
+              assign series_label = product.metafields.product_card_overwrite.vendor | strip
+              assign series_key = series_label | downcase | remove: ' series' | remove: 'series' | strip
+              assign series_url = blank
+              assign series_len = 9999
+              case series_key
+                when 'isup'
+                  assign series_url = collections['sup-range'].url
+                when 'kayak', 'canoe'
+                  assign series_url = collections['kayak-and-canoe-range'].url
+                when 'frame'
+                  assign series_url = collections['hot-tub-modular-spas'].url
+              endcase
+              if series_url == blank and series_key != blank
+                for c in product.collections
+                  assign c_title = c.title | downcase
+                  if c_title contains series_key and c.title.size < series_len
+                    assign series_url = c.url
+                    assign series_len = c.title.size
+                  endif
+                endfor
+              endif
+            -%}
+            {%- if series_url != blank -%}
+              <a href="{{ series_url }}" class="caption reversed-link uppercase leading-none tracking-widest">{{ series_label | escape }}</a>
+            {%- else -%}
+              <span class="caption uppercase leading-none tracking-widest">{{ series_label | escape }}</span>
+            {%- endif -%}
           {% else %}
             {{- product.vendor | link_to_vendor : class: "caption reversed-link uppercase leading-none tracking-widest" -}}
           {% endif %}
