@@ -1,33 +1,150 @@
+{%- comment -%}
+  Page not found (404).
+  Built from blocks so the wording, search, buttons, quick links and help cards are all editable in the
+  theme editor. Content blocks (heading, text, search, buttons) show in the order you set; quick links
+  show as one row of chips under them, and help cards as one row of cards under that.
+  Shared word-for-word by Wave Spas and Wave SUP Boards; each site's links live in templates/404.json.
+{%- endcomment -%}
 <style>
   #shopify-section-{{ section.id }} {
     --section-padding-top: {{ section.settings.padding_top }}px;
     --section-padding-bottom: {{ section.settings.padding_bottom }}px;
   }
+  .p404 { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+  .p404__hero { display: grid; gap: 1.5rem; justify-items: center; text-align: center; max-width: 46rem; margin-inline: auto; }
+  .p404__eyebrow { margin: 0; font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--color-foreground) / 0.55); }
+  .p404__text { font-size: clamp(1rem, 0.9rem + 0.45vw, 1.25rem); line-height: 1.5; color: rgb(var(--color-foreground) / 0.75); max-width: 38rem; text-wrap: balance; }
+  .p404__text p { margin: 0; }
+  .p404__search { width: 100%; max-width: 40rem; text-align: start; }
+  .p404__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .p404__quick { display: grid; gap: 0.875rem; justify-items: center; text-align: center; }
+  .p404__quick-label { font-size: 0.875rem; color: rgb(var(--color-foreground) / 0.6); }
+  .p404__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; max-width: 52rem; }
+  .p404__chip {
+    display: inline-flex; align-items: center; padding: 0.625rem 1.125rem; border-radius: 999px;
+    border: 1px solid rgb(var(--color-foreground) / 0.14); background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground)); font-size: 0.9375rem; line-height: 1; text-decoration: none;
+    transition: border-color var(--animation-short, .2s), background-color var(--animation-short, .2s);
+  }
+  .p404__chip:hover, .p404__chip:focus-visible { border-color: rgb(var(--color-foreground)); background: rgb(var(--color-foreground) / 0.04); }
+  .p404__help { display: grid; gap: 1.25rem; }
+  .p404__help-heading { margin: 0; text-align: center; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 500; }
+  .p404__cards { display: grid; gap: 0.625rem; grid-template-columns: 1fr; max-width: 64rem; width: 100%; margin-inline: auto; }
+  @media screen and (min-width: 600px) { .p404__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } }
+  @media screen and (min-width: 990px) { .p404__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .p404__card {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.875rem;
+    padding: 0.875rem 1rem; border-radius: var(--rounded-block, 16px);
+    background: rgb(var(--color-foreground) / 0.03); border: 1px solid rgb(var(--color-foreground) / 0.06);
+    color: rgb(var(--color-foreground)); text-decoration: none;
+    transition: border-color var(--animation-short, .2s), background-color var(--animation-short, .2s);
+  }
+  .p404__card:hover, .p404__card:focus-visible { border-color: rgb(var(--color-foreground) / 0.3); background: rgb(var(--color-foreground) / 0.05); }
+  .p404__card-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: rgb(var(--color-background)); }
+  .p404__card-title { display: block; font-weight: 500; line-height: 1.25; }
+  .p404__card-text { display: block; margin-top: 0.2rem; font-size: 0.8125rem; line-height: 1.35; color: rgb(var(--color-foreground) / 0.6); }
+  .p404__card-arrow { opacity: 0.45; transition: transform var(--animation-short, .2s), opacity var(--animation-short, .2s); }
+  .p404__card:hover .p404__card-arrow { opacity: 1; transform: translateX(3px); }
+  @media screen and (min-width: 600px) { .p404__card { padding: 1.125rem 1.25rem; } }
+  @media (prefers-reduced-motion: reduce) { .p404__card-arrow { transition: none; } }
 </style>
 
-<div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}">
-  <div class="page-width{% if section.settings.narrow %} page-width--narrow{% endif %} relative">
-    <div class="title-wrapper text-center leading-none">
-      <{{ section.settings.heading_tag }} class="heading {{ section.settings.heading_size }}">
-        {%- assign heading_content = 'general.404.title' | t -%}
-        {%- render 'heading-content', content: heading_content, style: 'none' -%}
-      </{{ section.settings.heading_tag }}>
-    </div>
+{%- liquid
+  assign quick_blocks = section.blocks | where: 'type', 'quick_link'
+  assign help_blocks = section.blocks | where: 'type', 'help_link'
+-%}
 
-    <div class="page-404 grid">
-      <div class="text-lg md:text-2xl text-center">{{ 'general.404.subtext_html' | t }}</div>
-      <div class="flex justify-center">
-        <div class="button-group grid md:grid-cols-2 gap-5">
-          <a class="button button--primary" href="{{ routes.root_url }}" is="hover-link">
-            <span class="btn-fill" data-fill></span>
-            <span class="btn-text">{{ 'general.404.back_to_home' | t }}</span>
-          </a>
-          <a class="button button--secondary" href="{{ routes.all_products_collection_url }}" is="hover-link">
-            <span class="btn-fill" data-fill></span>
-            <span class="btn-text">{{ 'general.404.continue_shopping' | t }}</span>
-          </a>
-        </div>
+<div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}">
+  <div class="page-width relative">
+    <div class="p404">
+      <div class="p404__hero">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="p404__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'heading' -%}
+              {%- liquid
+                if block.settings.heading != blank
+                  assign heading_content = block.settings.heading
+                else
+                  assign heading_content = 'general.404.title' | t
+                endif
+              -%}
+              <{{ section.settings.heading_tag }} class="heading {{ section.settings.heading_size }} leading-none" style="text-wrap: balance;" {{ block.shopify_attributes }}>
+                {%- render 'heading-content', content: heading_content, style: 'none' -%}
+              </{{ section.settings.heading_tag }}>
+            {%- when 'text' -%}
+              <div class="p404__text rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            {%- when 'search' -%}
+              <div class="p404__search" {{ block.shopify_attributes }}>
+                {%- render 'predictive-search', section_id: section.id, context: 'page' -%}
+              </div>
+            {%- when 'buttons' -%}
+              <div class="p404__buttons" {{ block.shopify_attributes }}>
+                {%- if block.settings.label_1 != blank -%}
+                  <a class="button button--primary" href="{{ block.settings.link_1 | default: routes.all_products_collection_url }}" is="hover-link">
+                    <span class="btn-fill" data-fill></span>
+                    <span class="btn-text">{{ block.settings.label_1 | escape }}</span>
+                  </a>
+                {%- endif -%}
+                {%- if block.settings.label_2 != blank -%}
+                  <a class="button button--secondary" href="{{ block.settings.link_2 | default: routes.root_url }}" is="hover-link">
+                    <span class="btn-fill" data-fill></span>
+                    <span class="btn-text">{{ block.settings.label_2 | escape }}</span>
+                  </a>
+                {%- endif -%}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+
+        {%- if section.blocks.size == 0 -%}
+          <{{ section.settings.heading_tag }} class="heading {{ section.settings.heading_size }} leading-none">{{ 'general.404.title' | t }}</{{ section.settings.heading_tag }}>
+          <div class="p404__text">{{ 'general.404.subtext_html' | t }}</div>
+          <div class="p404__buttons">
+            <a class="button button--primary" href="{{ routes.root_url }}" is="hover-link"><span class="btn-fill" data-fill></span><span class="btn-text">{{ 'general.404.back_to_home' | t }}</span></a>
+            <a class="button button--secondary" href="{{ routes.all_products_collection_url }}" is="hover-link"><span class="btn-fill" data-fill></span><span class="btn-text">{{ 'general.404.continue_shopping' | t }}</span></a>
+          </div>
+        {%- endif -%}
       </div>
+
+      {%- if quick_blocks.size > 0 -%}
+        <nav class="p404__quick" aria-label="{{ section.settings.quick_heading | default: 'Popular' | escape }}">
+          {%- if section.settings.quick_heading != blank -%}
+            <span class="p404__quick-label">{{ section.settings.quick_heading | escape }}</span>
+          {%- endif -%}
+          <div class="p404__chips">
+            {%- for block in quick_blocks -%}
+              {%- if block.settings.label != blank and block.settings.link != blank -%}
+                <a class="p404__chip" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </nav>
+      {%- endif -%}
+
+      {%- if help_blocks.size > 0 -%}
+        <div class="p404__help">
+          {%- if section.settings.help_heading != blank -%}
+            <h2 class="p404__help-heading">{{ section.settings.help_heading | escape }}</h2>
+          {%- endif -%}
+          <div class="p404__cards">
+            {%- for block in help_blocks -%}
+              {%- if block.settings.title != blank and block.settings.link != blank -%}
+                <a class="p404__card" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+                  <span class="p404__card-icon">{%- render 'icon-guarantee', icon: block.settings.icon, size: 'md', class: 'inline-block' -%}</span>
+                  <span>
+                    <span class="p404__card-title">{{ block.settings.title | escape }}</span>
+                    {%- if block.settings.text != blank -%}<span class="p404__card-text">{{ block.settings.text | escape }}</span>{%- endif -%}
+                  </span>
+                  <span class="p404__card-arrow" aria-hidden="true">→</span>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </div>
@@ -36,6 +153,9 @@
 {
   "name": "t:sections.main-404.name",
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label above the heading", "default": "Error 404" },
+    { "type": "text", "id": "quick_heading", "label": "Quick links label", "default": "Popular right now" },
+    { "type": "text", "id": "help_heading", "label": "Help cards heading", "default": "Need a hand?" },
     {
       "type": "header",
       "content": "t:sections.global.settings.header__heading.content"
@@ -44,66 +164,21 @@
       "type": "select",
       "id": "heading_size",
       "options": [
-        {
-          "value": "title-sm",
-          "label": "t:sections.global.settings.heading_size.options__1.label"
-        },
-        {
-          "value": "title-md",
-          "label": "t:sections.global.settings.heading_size.options__2.label"
-        },
-        {
-          "value": "title-lg tracking-heading",
-          "label": "t:sections.global.settings.heading_size.options__3.label"
-        },
-        {
-          "value": "title-xl tracking-heading",
-          "label": "t:sections.global.settings.heading_size.options__4.label"
-        }
+        { "value": "title-sm", "label": "t:sections.global.settings.heading_size.options__1.label" },
+        { "value": "title-md", "label": "t:sections.global.settings.heading_size.options__2.label" },
+        { "value": "title-lg tracking-heading", "label": "t:sections.global.settings.heading_size.options__3.label" },
+        { "value": "title-xl tracking-heading", "label": "t:sections.global.settings.heading_size.options__4.label" }
       ],
-      "default": "title-xl tracking-heading",
+      "default": "title-lg tracking-heading",
       "label": "t:sections.global.settings.heading_size.label"
     },
     {
       "type": "select",
       "id": "heading_tag",
       "options": [
-        {
-          "value": "h1",
-          "label": "t:sections.global.settings.heading_tag.options__1.label"
-        },
-        {
-          "value": "h2",
-          "label": "t:sections.global.settings.heading_tag.options__2.label"
-        },
-        {
-          "value": "h3",
-          "label": "t:sections.global.settings.heading_tag.options__3.label"
-        },
-        {
-          "value": "h4",
-          "label": "t:sections.global.settings.heading_tag.options__4.label"
-        },
-        {
-          "value": "h5",
-          "label": "t:sections.global.settings.heading_tag.options__5.label"
-        },
-        {
-          "value": "h6",
-          "label": "t:sections.global.settings.heading_tag.options__6.label"
-        },
-        {
-          "value": "div",
-          "label": "t:sections.global.settings.heading_tag.options__7.label"
-        },
-        {
-          "value": "span",
-          "label": "t:sections.global.settings.heading_tag.options__8.label"
-        },
-        {
-          "value": "p",
-          "label": "t:sections.global.settings.heading_tag.options__9.label"
-        }
+        { "value": "h1", "label": "t:sections.global.settings.heading_tag.options__1.label" },
+        { "value": "h2", "label": "t:sections.global.settings.heading_tag.options__2.label" },
+        { "value": "div", "label": "t:sections.global.settings.heading_tag.options__7.label" }
       ],
       "default": "h1",
       "label": "t:sections.global.settings.heading_tag.label",
@@ -113,43 +188,82 @@
       "type": "header",
       "content": "t:sections.global.settings.header__section.content"
     },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "t:sections.global.settings.padding_top.label", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "t:sections.global.settings.padding_bottom.label", "default": 72 },
+    { "type": "checkbox", "id": "divider", "label": "t:sections.global.settings.divider.label", "default": false },
+    { "type": "checkbox", "id": "rounded", "default": false, "label": "t:sections.global.settings.rounded.label" }
+  ],
+  "blocks": [
     {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.global.settings.padding_top.label",
-      "default": 72
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "This page has floated off", "info": "Leave empty for \"Page not found\"." }
+      ]
     },
     {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.global.settings.padding_bottom.label",
-      "default": 100
+      "type": "text",
+      "name": "Text",
+      "limit": 2,
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>The link may be old or mistyped. Search below, jump into a range, or let our team help.</p>" }
+      ]
     },
     {
-      "type": "checkbox",
-      "id": "divider",
-      "label": "t:sections.global.settings.divider.label",
-      "default": false
+      "type": "search",
+      "name": "Search bar",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "The site's live product search, the same as the search page." }
+      ]
     },
     {
-      "type": "checkbox",
-      "id": "narrow",
-      "label": "t:sections.global.settings.narrow.label",
-      "default": true
+      "type": "buttons",
+      "name": "Buttons",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label_1", "label": "First button label", "default": "Shop all" },
+        { "type": "url", "id": "link_1", "label": "First button link" },
+        { "type": "text", "id": "label_2", "label": "Second button label", "default": "Contact us" },
+        { "type": "url", "id": "link_2", "label": "Second button link" }
+      ]
     },
     {
-      "type": "checkbox",
-      "id": "rounded",
-      "default": false,
-      "label": "t:sections.global.settings.rounded.label"
+      "type": "quick_link",
+      "name": "Quick link",
+      "limit": 12,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "help_link",
+      "name": "Help card",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "support",
+          "options": [
+            { "value": "support", "label": "Support" },
+            { "value": "chat_bubble", "label": "Chat" },
+            { "value": "truck", "label": "Delivery" },
+            { "value": "return", "label": "Returns" },
+            { "value": "shield", "label": "Warranty" },
+            { "value": "wrench", "label": "Set-up" },
+            { "value": "file_text", "label": "Guide" },
+            { "value": "email", "label": "Email" },
+            { "value": "star", "label": "Star" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Short text" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
     }
   ]
 }
