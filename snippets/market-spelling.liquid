@@ -1,0 +1,19 @@
+{%- comment -%}
+  Prints `text` with colour/color spelt for the shopper's market:
+  "Color" in the US, "Colour" everywhere else (UK, EU, rest of world).
+  Covers Colour/colour/COLOUR and plurals ("colours"/"colors").
+
+  Usage: {% render 'market-spelling', text: option.name %}
+{%- endcomment -%}
+{%- liquid
+  assign us_spelling = false
+  if localization.market.metafields.country.code == 'US' or localization.country.iso_code == 'US'
+    assign us_spelling = true
+  endif
+
+  if us_spelling
+    echo text | replace: 'Colour', 'Color' | replace: 'colour', 'color' | replace: 'COLOUR', 'COLOR'
+  else
+    echo text | replace: 'Color', 'Colour' | replace: 'color', 'colour' | replace: 'COLOR', 'COLOUR'
+  endif
+-%}
