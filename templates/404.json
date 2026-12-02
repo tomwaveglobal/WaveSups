@@ -15,13 +15,13 @@
         "heading_1": {
           "type": "heading",
           "settings": {
-            "heading": "This page has floated off"
+            "heading": "Paddle back to shore"
           }
         },
         "text_2": {
           "type": "text",
           "settings": {
-            "text": "<p>The link may be old or mistyped. Search below, jump into a range, or our team will point you the right way.</p>"
+            "text": "<p>That page isn't here. Search below or pick a range to keep exploring, or our team will point you the right way.</p>"
           }
         },
         "search_3": {
