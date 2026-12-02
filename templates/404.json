@@ -11,23 +11,348 @@
   "sections": {
     "main-404": {
       "type": "main-404",
+      "blocks": {
+        "heading_1": {
+          "type": "heading",
+          "settings": {
+            "heading": "This page has floated off"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The link may be old or mistyped. Search below, jump into a range, or our team will point you the right way.</p>"
+          }
+        },
+        "search_3": {
+          "type": "search",
+          "settings": {}
+        },
+        "buttons_4": {
+          "type": "buttons",
+          "settings": {
+            "label_1": "Shop paddleboards",
+            "link_1": "shopify://collections/sup-range",
+            "label_2": "Contact us",
+            "link_2": "shopify://pages/contact-us"
+          }
+        },
+        "quick_link_5": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Paddleboards",
+            "link": "shopify://collections/sup-range"
+          }
+        },
+        "quick_link_6": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Kayaks & canoes",
+            "link": "shopify://collections/kayak-and-canoe-range"
+          }
+        },
+        "quick_link_7": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Accessories",
+            "link": "shopify://collections/sup-accessories"
+          }
+        },
+        "quick_link_8": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Paddles",
+            "link": "shopify://collections/sup-paddles"
+          }
+        },
+        "quick_link_9": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Pumps",
+            "link": "shopify://collections/sup-pumps"
+          }
+        },
+        "quick_link_10": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Safety equipment",
+            "link": "shopify://collections/sup-safety-equipment"
+          }
+        },
+        "quick_link_11": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Robes",
+            "link": "shopify://collections/robes"
+          }
+        },
+        "quick_link_12": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Bundle Builder",
+            "link": "shopify://pages/bundle-builder"
+          }
+        },
+        "quick_link_13": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Sale",
+            "link": "shopify://collections/sale-uk"
+          }
+        },
+        "help_link_14": {
+          "type": "help_link",
+          "settings": {
+            "icon": "chat_bubble",
+            "title": "FAQs",
+            "text": "Quick answers to common questions",
+            "link": "shopify://pages/faqs"
+          }
+        },
+        "help_link_15": {
+          "type": "help_link",
+          "settings": {
+            "icon": "wrench",
+            "title": "How-to guides",
+            "text": "Inflating, paddling and care",
+            "link": "shopify://pages/how-to-guides"
+          }
+        },
+        "help_link_16": {
+          "type": "help_link",
+          "settings": {
+            "icon": "truck",
+            "title": "Delivery & returns",
+            "text": "Fast, tracked delivery",
+            "link": "shopify://pages/shipping-and-returns"
+          }
+        },
+        "help_link_17": {
+          "type": "help_link",
+          "settings": {
+            "icon": "shield",
+            "title": "Warranty",
+            "text": "What your board is covered for",
+            "link": "shopify://pages/sup-warranty"
+          }
+        },
+        "help_link_18": {
+          "type": "help_link",
+          "settings": {
+            "icon": "file_text",
+            "title": "Buying guide",
+            "text": "Find the right board for you",
+            "link": "shopify://pages/sup-comparison-guide"
+          }
+        },
+        "help_link_19": {
+          "type": "help_link",
+          "settings": {
+            "icon": "email",
+            "title": "Contact us",
+            "text": "Our team is happy to help",
+            "link": "shopify://pages/contact-us"
+          }
+        }
+      },
+      "block_order": [
+        "heading_1",
+        "text_2",
+        "search_3",
+        "buttons_4",
+        "quick_link_5",
+        "quick_link_6",
+        "quick_link_7",
+        "quick_link_8",
+        "quick_link_9",
+        "quick_link_10",
+        "quick_link_11",
+        "quick_link_12",
+        "quick_link_13",
+        "help_link_14",
+        "help_link_15",
+        "help_link_16",
+        "help_link_17",
+        "help_link_18",
+        "help_link_19"
+      ],
       "settings": {
-        "heading_size": "title-xl tracking-heading",
-        "padding_top": 120,
-        "padding_bottom": 120,
+        "eyebrow": "Error 404",
+        "quick_heading": "Popular right now",
+        "help_heading": "Need a hand?",
+        "heading_size": "title-lg tracking-heading",
+        "heading_tag": "h1",
+        "padding_top": 72,
+        "padding_bottom": 48,
+        "divider": false,
         "rounded": false
       }
     },
-    "empty-space": {
-      "type": "empty-space",
+    "shop-by-range": {
+      "type": "collection-list",
+      "blocks": {
+        "collection-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "all-products",
+            "image": "shopify://shop_images/Media_Hero_1_942e3297-403f-4014-8952-f119a013e811.png",
+            "title": "All products",
+            "description": "Check out all our products",
+            "overlay_content": true,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection-2": {
+          "type": "collection",
+          "settings": {
+            "collection": "sup-range",
+            "image": "shopify://shop_images/New_SUPs_Homepage.png",
+            "title": "Paddleboards (Sups)",
+            "description": "Unleash your surfing spirit",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 40
+          }
+        },
+        "collection-5": {
+          "type": "collection",
+          "settings": {
+            "collection": "kayak-and-canoe-range",
+            "image": "shopify://shop_images/Kayaks_Homepage.png",
+            "title": "Kayaks & Canoes",
+            "description": "The ultimate water adventure",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 40
+          }
+        },
+        "collection_HkK9Ei": {
+          "type": "collection",
+          "settings": {
+            "collection": "sup-accessories",
+            "image": "shopify://shop_images/Recon_Package_Collage_3.png",
+            "title": "SUP Accessories",
+            "description": "Sup up on essentials",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_UV6q3m": {
+          "type": "collection",
+          "settings": {
+            "collection": "robes",
+            "image": "shopify://shop_images/robes_1.png",
+            "title": "Changing Robes",
+            "description": "Waterproof, windproof, adventure ready",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection-1",
+        "collection-2",
+        "collection-5",
+        "collection_HkK9Ei",
+        "collection_UV6q3m"
+      ],
       "settings": {
-        "desktop_height": 120,
-        "mobile_height": 20
+        "card_style": "card",
+        "image_type": "collection",
+        "image_ratio": "square",
+        "show_products_count": false,
+        "show_view_all": false,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Shop by range",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "highlighted_reveal": false,
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "best-sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "sup-range",
+        "product_limit": 8,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Best sellers",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "reviews": {
+      "type": "wave-review-highlights",
+      "settings": {
+        "heading": "What our customers are saying",
+        "store": "wavesupboards",
+        "source": "store",
+        "min_rating": "4",
+        "count": 12,
+        "autoplay": 6,
+        "star_colour": "#ffae00",
+        "background": "#ffffff",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "settings": {
+        "product_limit": 6,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Recently viewed",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "padding_top": 40,
+        "padding_bottom": 80
       }
     }
   },
   "order": [
     "main-404",
-    "empty-space"
+    "shop-by-range",
+    "best-sellers",
+    "reviews",
+    "recently-viewed"
   ]
 }
