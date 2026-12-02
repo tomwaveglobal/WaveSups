@@ -7,11 +7,12 @@
   several cards on one page are only fetched once.
   Shared word-for-word by Wave Spas and Wave SUP Boards: the REVIEWS.io store is picked from the shop.
 
-  Two placements: under the title (default), and with badge: true the theme's corner pill ("★ 4.9", the
-  Concept design), which is shown in the mega menu only, where it replaces the under-title rating.
+  Two placements: inline (default, used by the comparison table and compact bundle), and with badge: true
+  the Concept theme's corner pill ("★ 4.9", top right of the image) used on every product card.
 
   @param {object} product - Product on the card
-  @param {boolean} [badge] - Render as the corner pill instead of under the title
+  @param {boolean} [badge] - Render as the corner pill
+  @param {string} [class] - Extra classes for the pill
 {%- enddoc -%}
 {%- liquid
   assign skus = product.variants | map: 'sku' | compact | uniq | join: ';'
@@ -22,7 +23,7 @@
 -%}
 {%- if skus != blank -%}
   {%- if badge -%}
-    <wave-card-rating class="wcr wcr--badge rating product-card__rating z-2 absolute rounded-full items-center gap-2 md:gap-1d5 pointer-events-none" data-store="{{ wcr_store }}" data-skus="{{ skus | escape }}">
+    <wave-card-rating class="wcr wcr--badge rating product-card__rating z-2 absolute rounded-full items-center gap-2 md:gap-1d5 pointer-events-none {{ class }}" data-store="{{ wcr_store }}" data-skus="{{ skus | escape }}">
       {%- render 'icon', icon: 'star', size: 'xs' -%}
       <span data-wcr-average></span>
     </wave-card-rating>
@@ -40,10 +41,14 @@
     .wcr__star { color: rgb(var(--color-rating, 245 158 11)); font-size: 1rem; line-height: 1; }
     .wcr__average { font-weight: 600; font-variant-numeric: tabular-nums; }
     .wcr__count { color: rgb(var(--color-foreground) / 0.6); font-variant-numeric: tabular-nums; }
-    /* Corner pill: mega menu only; there it replaces the rating under the title */
-    .wcr.wcr--badge { display: none; min-height: 0; font-size: inherit; }
-    .mega-menu__panel .wcr.wcr--badge:not([hidden]) { display: flex; }
-    .mega-menu__panel .product-card__heading .wcr { display: none; }
+    /* Corner pill (Concept design); the theme's .product-card__rating places and styles it */
+    .wcr.wcr--badge { display: flex; min-height: 0; font-size: clamp(var(--text-2xs), .684vw, var(--text-2sm)); }
+    .wcr.wcr--badge[hidden] { display: none; }
+    /* Wave Spas FY27 products: sit just left of the Lite / Lush / Luxe badge that owns the corner */
+    .wcr.wcr--beside-tier { inset-inline-end: calc(var(--sp-3) + clamp(30px, 1.6vw + 20px, 52px) + var(--sp-2)); }
+    @media screen and (min-width: 768px) {
+      .wcr.wcr--beside-tier { inset-inline-end: calc(var(--sp-5) + clamp(30px, 1.6vw + 20px, 52px) + var(--sp-2)); }
+    }
   </style>
   <script>
     if (!customElements.get('wave-card-rating')) {

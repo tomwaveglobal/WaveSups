@@ -97,8 +97,14 @@
           </quick-view>
         {%- endif -%}
 
-        {%- comment -%} Rating pill in the top-right corner, shown in the mega menu only (Concept design). Not on products with an FY27 tier badge, which owns that corner. {%- endcomment -%}
-        {%- if card_tier == blank -%}{%- render 'wave-card-rating', product: product, badge: true -%}{%- endif -%}
+        {%- comment -%} Rating pill in the top-right corner of the image (Concept design), from REVIEWS.io. On Wave Spas FY27 products it sits just left of the Lite / Lush / Luxe badge. {%- endcomment -%}
+        {%- liquid
+          assign wcr_class = ''
+          if card_tier != blank
+            assign wcr_class = 'wcr--beside-tier'
+          endif
+        -%}
+        {%- render 'wave-card-rating', product: product, badge: true, class: wcr_class -%}
 
 
         {%- render 'product-badges', product: product, vertical_badges: vertical_badges, show_sold_out: show_sold_out, show_save_amount: show_save_amount, save_type: save_type, badge_context: badge_context, class: 'z-2 absolute grid gap-3 pointer-events-none' -%}
@@ -351,7 +357,6 @@
               {% endif %}
             </a>
           </p>
-          {%- render 'wave-card-rating', product: product -%}
         </div>
         <div class="flex flex-col gap-2">
           {%- render 'product-price', product: product, class: 'flex flex-wrap items-baseline gap-2 md:gap-1d5' -%}
