@@ -1629,7 +1629,8 @@
                                       Save up to <strong>30% on running costs</strong> annually
                                     </p>
                                     <p class="energy-upgrade-banner__info">
-                                      Bundle Includes EnergySave™ Cover & Floor Mats worth up to £200/$250/€230
+                                      {%- case cart.currency.iso_code -%}{%- when 'USD' -%}{%- assign energy_worth = '$250' -%}{%- when 'EUR' -%}{%- assign energy_worth = '€230' -%}{%- when 'GBP' -%}{%- assign energy_worth = '£200' -%}{%- else -%}{%- assign energy_worth = blank -%}{%- endcase -%}
+                                      Bundle includes EnergySave™ Cover & Floor Mats{%- if energy_worth != blank %} worth up to {{ energy_worth }}{%- endif -%}
                                     </p>
                                   </div>
                                 </div>
