@@ -258,7 +258,7 @@
             <span class="btn-fill" data-fill></span>
             <span class="btn-text">{{ 'products.product.add_to_cart' | t }}</span>
           </button>
-          <div class="ruk_rating_snippet" data-sku="{{ product.handle }};{{ product.variants | map: 'sku' | join: ';' }};{{ product.variants | map: 'id' | join: ';' }}"></div>
+          {%- render 'wave-card-rating', product: product -%}
           <div class="product-form__error-message alert alert--error text-sm font-medium leading-tight text-center" role="alert" hidden></div>
         </div>
       </compact-product-bundle>

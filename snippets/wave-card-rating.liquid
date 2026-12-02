@@ -1,0 +1,81 @@
+{%- doc -%}
+  Compact star rating for product cards: "★ 4.7 (334)".
+  Reads the product's stats from the public REVIEWS.io API by variant SKU (the same source as the
+  PDP rating), so it replaces the REVIEWS.io widget that printed "★★★★★ 334 Reviews 4.70 / 5.00".
+  Shows nothing for products without reviews or if the API fails. Keeps a fixed height so cards
+  don't jump while it loads. Results are cached for the browser session, and products shown on
+  several cards on one page are only fetched once.
+  Shared word-for-word by Wave Spas and Wave SUP Boards: the REVIEWS.io store is picked from the shop.
+
+  @param {object} product - Product on the card
+{%- enddoc -%}
+{%- liquid
+  assign skus = product.variants | map: 'sku' | compact | uniq | join: ';'
+  assign wcr_store = 'wave-spas'
+  if shop.permanent_domain contains 'wavesupboards'
+    assign wcr_store = 'wavesupboards'
+  endif
+-%}
+{%- if skus != blank -%}
+  <wave-card-rating class="wcr" data-store="{{ wcr_store }}" data-skus="{{ skus | escape }}">
+    <span class="wcr__star" aria-hidden="true">★</span>
+    <span class="wcr__average" data-wcr-average></span>
+    <span class="wcr__count" data-wcr-count></span>
+  </wave-card-rating>
+  <style>
+    .wcr { display: inline-flex; align-items: center; gap: 0.3125rem; min-height: 1.25rem; font-size: 0.875rem; line-height: 1; visibility: hidden; }
+    .wcr.is-ready { visibility: visible; }
+    .wcr[hidden] { display: none; }
+    .wcr__star { color: rgb(var(--color-rating, 245 158 11)); font-size: 1rem; line-height: 1; }
+    .wcr__average { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .wcr__count { color: rgb(var(--color-foreground) / 0.6); font-variant-numeric: tabular-nums; }
+  </style>
+  <script>
+    if (!customElements.get('wave-card-rating')) {
+      const wcrRequests = new Map();
+      const wcrStats = (store, skus) => {
+        const key = 'wcr:' + store + ':' + skus;
+        if (wcrRequests.has(key)) return wcrRequests.get(key);
+        let cached = null;
+        try { cached = JSON.parse(sessionStorage.getItem(key)); } catch (e) {}
+        const url = new URL('https://api.reviews.io/product/review');
+        url.searchParams.set('store', store);
+        url.searchParams.set('sku', skus);
+        url.searchParams.set('per_page', 1);
+        url.searchParams.set('page', 0);
+        const request = cached ? Promise.resolve(cached) : fetch(url)
+          .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+          .then((data) => {
+            const stats = { count: Number(data && data.stats && data.stats.count) || 0, average: Number(data && data.stats && data.stats.average) || 0 };
+            try { sessionStorage.setItem(key, JSON.stringify(stats)); } catch (e) {}
+            return stats;
+          });
+        wcrRequests.set(key, request);
+        return request;
+      };
+      customElements.define('wave-card-rating', class extends HTMLElement {
+        connectedCallback() {
+          if (this.dataset.started) return;
+          this.dataset.started = '1';
+          const start = () => wcrStats(this.dataset.store, this.dataset.skus).then((s) => this.render(s)).catch(() => { this.hidden = true; });
+          // Only fetch once the card is near the screen, so long collections don't fire every request up front.
+          if (!('IntersectionObserver' in window)) return start();
+          const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) { io.disconnect(); start(); }
+          }, { rootMargin: '400px' });
+          io.observe(this);
+        }
+        render(stats) {
+          const count = stats.count;
+          const average = Math.min(5, Math.max(0, stats.average));
+          if (!count) { this.hidden = true; return; }
+          this.querySelector('[data-wcr-average]').textContent = average.toFixed(1);
+          this.querySelector('[data-wcr-count]').textContent = '(' + count.toLocaleString('en-GB') + ')';
+          this.setAttribute('role', 'img');
+          this.setAttribute('aria-label', 'Rated ' + average.toFixed(1) + ' out of 5 from ' + count + (count === 1 ? ' review' : ' reviews'));
+          this.classList.add('is-ready');
+        }
+      });
+    }
+  </script>
+{%- endif -%}

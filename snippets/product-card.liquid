@@ -97,37 +97,7 @@
           </quick-view>
         {%- endif -%}
 
-        {%- if show_rating -%}
-          {%- liquid
-            assign rating_max = 5
-            
-            if product.metafields.reviewscouk.rating.value != blank
-              assign rating_value = product.metafields.reviewscouk.rating.value
-              assign rating_count = product.metafields.reviewscouk.rating.value
-            elsif product.metafields.reviews.rating.value != blank and product.metafields.reviews.rating_count.value > 0
-              assign rating_value = product.metafields.reviews.rating.value.rating | round: 1
-              assign rating_count = product.metafields.reviews.rating_count.value
-              assign rating_max = product.metafields.reviews.rating.value.scale_max
-            else
-              assign hide_rating = true
-            endif
-          -%}
-          
-          {%- unless hide_rating -%}
-            <div class="rating product-card__rating z-2 absolute rounded-full flex items-center gap-2 md:gap-1d5 pointer-events-none" title="{{ 'general.accessibility.star_reviews_count' | t: count: rating_count | escape }}">
-              <span role="img" aria-label="{{ 'general.accessibility.star_reviews_info' | t: rating_value: rating_value, rating_max: rating_max }}">
-                {%- render 'icon', icon: 'star', size: 'xs' -%}
-              </span>
-              {%- liquid
-                if display_mode == 'count'
-                  echo 'general.accessibility.star_reviews_count' | t: count: rating_count
-                else
-                  echo rating_value
-                endif
-              -%}
-            </div>
-          {%- endunless -%}
-        {%- endif -%}
+        {%- comment -%} The image-corner rating badge was removed: the card shows the rating under the title (wave-card-rating), as on Wave Spas. {%- endcomment -%}
 
         {%- render 'product-badges', product: product, vertical_badges: vertical_badges, show_sold_out: show_sold_out, show_save_amount: show_save_amount, save_type: save_type, badge_context: badge_context, class: 'z-2 absolute grid gap-3 pointer-events-none' -%}
 
@@ -335,15 +305,18 @@
       {%- endif -%}
 
       <div class="product-card__details flex flex-col lg:flex-row items-baseline gap-2 w-full">
-        <p class="grow{% if title_truncation %} line-clamp-{{ title_line_limit }}{% endif %}">
-          <a class="product-card__title reversed-link text-base-xl font-medium leading-tight" href="{{ product_url }}">
-            {% if product.metafields.product_card_overwrite.title != blank %}
-              {{ product.metafields.product_card_overwrite.title | escape }}
-            {% else %}
-              {{- product.title | escape -}}
-            {% endif %}
-          </a>
-        </p>
+        <div class="product-card__heading grow flex flex-col gap-1d5">
+          <p class="{% if title_truncation %}line-clamp-{{ title_line_limit }}{% endif %}">
+            <a class="product-card__title reversed-link text-base-xl font-medium leading-tight" href="{{ product_url }}">
+              {% if product.metafields.product_card_overwrite.title != blank %}
+                {{ product.metafields.product_card_overwrite.title | escape }}
+              {% else %}
+                {{- product.title | escape -}}
+              {% endif %}
+            </a>
+          </p>
+          {%- render 'wave-card-rating', product: product -%}
+        </div>
         <div class="flex flex-col gap-2">
           {%- render 'product-price', product: product, class: 'flex flex-wrap lg:flex-col lg:items-end gap-2 md:gap-1d5' -%}
           {%- if product.quantity_price_breaks_configured? -%}
@@ -351,7 +324,6 @@
           {%- endif -%}
         </div>
       </div>
-      <div class="ruk_rating_snippet" data-sku="{{ product.handle }};{{ product.variants | map: 'sku' | join: ';' }};{{ product.variants | map: 'id' | join: ';' }}"></div>
 
       {%- if show_color_swatches and settings.product_card_swatches_overlay == false -%}
         {%- render 'product-card-swatches', product: product, product_url: product_url, show_quick_view: show_quick_view, quick_view_id: quick_view_id -%}

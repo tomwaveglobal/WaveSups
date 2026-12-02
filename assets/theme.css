@@ -8464,17 +8464,22 @@ details.active .drawer__promotions .mega-menu__item,
     --slider-container: calc(var(--page-container) - var(--nav-tabs-width) - var(--nav-tabs-gap));
   }
 
+  /* Mega menu tiles are narrow: stack the price under the title and rating (instead of beside them)
+     so titles aren't cut off, with "From £x" and the saving on one line. */
+  .mega-menu__panel .product-card__details {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .mega-menu__panel .product-card__details .price {
-    text-align: end;
+    flex-direction: row;
+    align-items: baseline;
+    text-align: start;
   }
 
   .mega-menu__panel .product-card__details .price__regular {
     white-space: normal;
     line-height: 1.25;
-  }
-
-  .mega-menu__panel .product-card__details .price__regular small {
-    display: block;
   }
 }
 
