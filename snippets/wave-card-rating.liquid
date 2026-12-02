@@ -7,7 +7,12 @@
   several cards on one page are only fetched once.
   Shared word-for-word by Wave Spas and Wave SUP Boards: the REVIEWS.io store is picked from the shop.
 
+  Two placements: inline (default, used by the comparison table and compact bundle), and with badge: true
+  the Concept theme's corner pill ("★ 4.9", top right of the image) used on every product card.
+
   @param {object} product - Product on the card
+  @param {boolean} [badge] - Render as the corner pill
+  @param {string} [class] - Extra classes for the pill
 {%- enddoc -%}
 {%- liquid
   assign skus = product.variants | map: 'sku' | compact | uniq | join: ';'
@@ -17,11 +22,18 @@
   endif
 -%}
 {%- if skus != blank -%}
-  <wave-card-rating class="wcr" data-store="{{ wcr_store }}" data-skus="{{ skus | escape }}">
-    <span class="wcr__star" aria-hidden="true">★</span>
-    <span class="wcr__average" data-wcr-average></span>
-    <span class="wcr__count" data-wcr-count></span>
-  </wave-card-rating>
+  {%- if badge -%}
+    <wave-card-rating class="wcr wcr--badge rating product-card__rating z-2 absolute rounded-full items-center gap-2 md:gap-1d5 pointer-events-none {{ class }}" data-store="{{ wcr_store }}" data-skus="{{ skus | escape }}">
+      {%- render 'icon', icon: 'star', size: 'xs' -%}
+      <span data-wcr-average></span>
+    </wave-card-rating>
+  {%- else -%}
+    <wave-card-rating class="wcr" data-store="{{ wcr_store }}" data-skus="{{ skus | escape }}">
+      <span class="wcr__star" aria-hidden="true">★</span>
+      <span class="wcr__average" data-wcr-average></span>
+      <span class="wcr__count" data-wcr-count></span>
+    </wave-card-rating>
+  {%- endif -%}
   <style>
     .wcr { display: inline-flex; align-items: center; gap: 0.3125rem; min-height: 1.25rem; font-size: 0.875rem; line-height: 1; visibility: hidden; }
     .wcr.is-ready { visibility: visible; }
@@ -29,6 +41,14 @@
     .wcr__star { color: rgb(var(--color-rating, 245 158 11)); font-size: 1rem; line-height: 1; }
     .wcr__average { font-weight: 600; font-variant-numeric: tabular-nums; }
     .wcr__count { color: rgb(var(--color-foreground) / 0.6); font-variant-numeric: tabular-nums; }
+    /* Corner pill (Concept design); the theme's .product-card__rating places and styles it */
+    .wcr.wcr--badge { display: flex; min-height: 0; font-size: clamp(var(--text-2xs), .684vw, var(--text-2sm)); }
+    .wcr.wcr--badge[hidden] { display: none; }
+    /* Wave Spas FY27 products: sit just left of the Lite / Lush / Luxe badge that owns the corner */
+    .wcr.wcr--beside-tier { inset-inline-end: calc(var(--sp-3) + clamp(30px, 1.6vw + 20px, 52px) + var(--sp-2)); }
+    @media screen and (min-width: 768px) {
+      .wcr.wcr--beside-tier { inset-inline-end: calc(var(--sp-5) + clamp(30px, 1.6vw + 20px, 52px) + var(--sp-2)); }
+    }
   </style>
   <script>
     if (!customElements.get('wave-card-rating')) {
@@ -70,7 +90,8 @@
           const average = Math.min(5, Math.max(0, stats.average));
           if (!count) { this.hidden = true; return; }
           this.querySelector('[data-wcr-average]').textContent = average.toFixed(1);
-          this.querySelector('[data-wcr-count]').textContent = '(' + count.toLocaleString('en-GB') + ')';
+          const countEl = this.querySelector('[data-wcr-count]');
+          if (countEl) countEl.textContent = '(' + count.toLocaleString('en-GB') + ')';
           this.setAttribute('role', 'img');
           this.setAttribute('aria-label', 'Rated ' + average.toFixed(1) + ' out of 5 from ' + count + (count === 1 ? ' review' : ' reviews'));
           this.classList.add('is-ready');

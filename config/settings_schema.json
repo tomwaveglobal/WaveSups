@@ -936,6 +936,18 @@
         "default": true
       },
       {
+        "type": "select",
+        "id": "card_rating_position",
+        "label": "Product card rating",
+        "info": "REVIEWS.io stars on product cards (collections, search, recommendations, mega menu). Corner: a \"★ 4.9\" pill on the image. Under the title: \"★ 4.9 (915)\".",
+        "options": [
+          { "value": "below_title", "label": "Under the title" },
+          { "value": "corner", "label": "Corner of the image" },
+          { "value": "hidden", "label": "Hidden" }
+        ],
+        "default": "below_title"
+      },
+      {
         "type": "checkbox",
         "id": "product_rating",
         "default": false,
