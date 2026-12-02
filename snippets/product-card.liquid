@@ -97,7 +97,9 @@
           </quick-view>
         {%- endif -%}
 
-        {%- comment -%} The image-corner rating badge was removed: the card shows the rating under the title (wave-card-rating), as on Wave Spas. {%- endcomment -%}
+        {%- comment -%} Rating pill in the top-right corner, shown in the mega menu only (Concept design). Not on products with an FY27 tier badge, which owns that corner. {%- endcomment -%}
+        {%- if card_tier == blank -%}{%- render 'wave-card-rating', product: product, badge: true -%}{%- endif -%}
+
 
         {%- render 'product-badges', product: product, vertical_badges: vertical_badges, show_sold_out: show_sold_out, show_save_amount: show_save_amount, save_type: save_type, badge_context: badge_context, class: 'z-2 absolute grid gap-3 pointer-events-none' -%}
 
@@ -338,8 +340,8 @@
         </div>
       {%- endif -%}
 
-      <div class="product-card__details flex flex-col lg:flex-row items-baseline gap-2 w-full">
-        <div class="product-card__heading grow flex flex-col gap-1d5">
+      <div class="product-card__details flex flex-col items-start gap-2 w-full">
+        <div class="product-card__heading flex flex-col gap-1d5 w-full">
           <p class="{% if title_truncation %}line-clamp-{{ title_line_limit }}{% endif %}">
             <a class="product-card__title reversed-link text-base-xl font-medium leading-tight" href="{{ product_url }}">
               {% if product.metafields.product_card_overwrite.title != blank %}
@@ -352,7 +354,7 @@
           {%- render 'wave-card-rating', product: product -%}
         </div>
         <div class="flex flex-col gap-2">
-          {%- render 'product-price', product: product, class: 'flex flex-wrap lg:flex-col lg:items-end gap-2 md:gap-1d5' -%}
+          {%- render 'product-price', product: product, class: 'flex flex-wrap items-baseline gap-2 md:gap-1d5' -%}
           {%- if product.quantity_price_breaks_configured? -%}
             <div class="text-sm font-medium leading-tight">{{ 'products.volume_pricing.note' | t }}</div>
           {%- endif -%}

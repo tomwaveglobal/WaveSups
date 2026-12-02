@@ -7,7 +7,11 @@
   several cards on one page are only fetched once.
   Shared word-for-word by Wave Spas and Wave SUP Boards: the REVIEWS.io store is picked from the shop.
 
+  Two placements: under the title (default), and with badge: true the theme's corner pill ("★ 4.9", the
+  Concept design), which is shown in the mega menu only, where it replaces the under-title rating.
+
   @param {object} product - Product on the card
+  @param {boolean} [badge] - Render as the corner pill instead of under the title
 {%- enddoc -%}
 {%- liquid
   assign skus = product.variants | map: 'sku' | compact | uniq | join: ';'
@@ -17,11 +21,18 @@
   endif
 -%}
 {%- if skus != blank -%}
-  <wave-card-rating class="wcr" data-store="{{ wcr_store }}" data-skus="{{ skus | escape }}">
-    <span class="wcr__star" aria-hidden="true">★</span>
-    <span class="wcr__average" data-wcr-average></span>
-    <span class="wcr__count" data-wcr-count></span>
-  </wave-card-rating>
+  {%- if badge -%}
+    <wave-card-rating class="wcr wcr--badge rating product-card__rating z-2 absolute rounded-full items-center gap-2 md:gap-1d5 pointer-events-none" data-store="{{ wcr_store }}" data-skus="{{ skus | escape }}">
+      {%- render 'icon', icon: 'star', size: 'xs' -%}
+      <span data-wcr-average></span>
+    </wave-card-rating>
+  {%- else -%}
+    <wave-card-rating class="wcr" data-store="{{ wcr_store }}" data-skus="{{ skus | escape }}">
+      <span class="wcr__star" aria-hidden="true">★</span>
+      <span class="wcr__average" data-wcr-average></span>
+      <span class="wcr__count" data-wcr-count></span>
+    </wave-card-rating>
+  {%- endif -%}
   <style>
     .wcr { display: inline-flex; align-items: center; gap: 0.3125rem; min-height: 1.25rem; font-size: 0.875rem; line-height: 1; visibility: hidden; }
     .wcr.is-ready { visibility: visible; }
@@ -29,6 +40,10 @@
     .wcr__star { color: rgb(var(--color-rating, 245 158 11)); font-size: 1rem; line-height: 1; }
     .wcr__average { font-weight: 600; font-variant-numeric: tabular-nums; }
     .wcr__count { color: rgb(var(--color-foreground) / 0.6); font-variant-numeric: tabular-nums; }
+    /* Corner pill: mega menu only; there it replaces the rating under the title */
+    .wcr.wcr--badge { display: none; min-height: 0; font-size: inherit; }
+    .mega-menu__panel .wcr.wcr--badge:not([hidden]) { display: flex; }
+    .mega-menu__panel .product-card__heading .wcr { display: none; }
   </style>
   <script>
     if (!customElements.get('wave-card-rating')) {
@@ -70,7 +85,8 @@
           const average = Math.min(5, Math.max(0, stats.average));
           if (!count) { this.hidden = true; return; }
           this.querySelector('[data-wcr-average]').textContent = average.toFixed(1);
-          this.querySelector('[data-wcr-count]').textContent = '(' + count.toLocaleString('en-GB') + ')';
+          const countEl = this.querySelector('[data-wcr-count]');
+          if (countEl) countEl.textContent = '(' + count.toLocaleString('en-GB') + ')';
           this.setAttribute('role', 'img');
           this.setAttribute('aria-label', 'Rated ' + average.toFixed(1) + ' out of 5 from ' + count + (count === 1 ? ' review' : ' reviews'));
           this.classList.add('is-ready');
