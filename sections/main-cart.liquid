@@ -1202,7 +1202,7 @@
                                     {%- unless item.product.has_only_default_variant -%}
                                       {%- for option in item.options_with_values -%}
                                         <div class="text-xs text-opacity leading-tight">
-                                          <dt class="inline font-medium">{{ option.name }}:</dt>
+                                          <dt class="inline font-medium">{% render 'market-spelling', text: option.name %}:</dt>
                                           <dd class="inline">{{ option.value }}</dd>
                                         </div>
                                       {%- endfor -%}
@@ -1427,7 +1427,7 @@
                                             <dl class="grid gap-1d5">
                                               {%- for option in item.options_with_values -%}
                                                 <div class="text-xs text-opacity leading-tight">
-                                                  <dt class="sr-only">{{ option.name }}:</dt>
+                                                  <dt class="sr-only">{% render 'market-spelling', text: option.name %}:</dt>
                                                   <dd class="inline">{{ option.value }}</dd>
                                                 </div>
                                               {%- endfor -%}
@@ -1778,7 +1778,7 @@
                                                   <select class="upgrade-card__variant-selector variant-selector-consolidated" 
                                                           data-card-index="{{ unique_id }}"
                                                           data-parent-index="consolidated"
-                                                          data-product-options='{{ upgrade_product.options | json | escape }}'>
+                                                          data-product-options='{%- assign upgrade_options_json = upgrade_product.options | json | escape -%}{%- render 'market-spelling', text: upgrade_options_json -%}'>
                                                     {%- for variant in upgrade_product.variants -%}
                                                       {%- if variant.available -%}
                                                         <option value="{{ variant.id }}" 
