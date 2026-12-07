@@ -17,12 +17,12 @@
       "settings": {},
       "blocks": {
         "announcement-2": {
-          "disabled": false,
+          "disabled": true,
           "settings": {
+            "icon": "sale",
             "text": "<em><strong>&nbsp;10% Off</strong></em> All Pre-Order Boards&nbsp;",
             "link": "shopify://collections/sup-range",
-            "text_mobile": "&nbsp;<em><strong> 10% Off</strong></em> All Pre-Order Boards &nbsp;",
-            "icon": "sale"
+            "text_mobile": "&nbsp;<em><strong> 10% Off</strong></em> All Pre-Order Boards &nbsp;"
           }
         },
         "announcement_mnCMPh": {
