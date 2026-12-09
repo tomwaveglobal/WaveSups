@@ -1257,7 +1257,7 @@
   {%- endif -%}
   
   <script type="application/ld+json">
-    {{- product | structured_data -}}
+    {%- render 'product-review-structured-data', product: product -%}
   </script>
 </div>
 

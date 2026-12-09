@@ -1,0 +1,105 @@
+{%- doc -%}
+  Outputs the product's JSON-LD (Shopify's `product | structured_data`, a single
+  ProductGroup) with `aggregateRating` and up to three `review` entries added to
+  that same object, so Google sees the star rating it shows in search results.
+
+  Why the theme does this (2026-12-09, copied from the Wave Spas theme):
+    Shopify's ProductGroup had no rating. REVIEWS.io injects a SEPARATE Product
+    block in the browser (script#reviewsWidgetProductSnippets) that does carry
+    one, so Google saw two products and flagged the ProductGroup for missing
+    `aggregateRating` and `review`. A nightly CRM job copies the same REVIEWS.io
+    figures the visible stars show (the reviewsio-rating-output app block) into
+    a product metafield, and this snippet reads them server-side. Once filled,
+    REVIEWS.io's own rich-snippet output is switched off so only one product
+    remains.
+
+  Why one object and not a second <script> block:
+    Google does not reliably merge two Product/ProductGroup entities that share
+    an @id, so the extra properties are written into Shopify's own object: its
+    output is captured, its final closing `}` is removed, and the new properties
+    plus a new `}` are appended. If the captured output does not end in `}` (a
+    future Shopify change), it is printed untouched.
+
+  The metafield (written by the CRM; nothing else writes it):
+    wave_reviews.page_rating, type json:
+      {"average": 4.8358, "count": 134, "updated_at": "2026-12-09T04:45:00Z",
+       "reviews": [{"author": "douglas o", "rating": 5, "date": "2026-10-29",
+                    "body": "..."}]}
+    `reviews` holds 0-3 items, newest first; `average` may be null when count is 0.
+
+  What is output:
+    - No metafield, or nothing valid in it: exactly what Shopify prints today
+      (byte-for-byte the same JSON-LD).
+    - `aggregateRating` only when count >= 1 and average is a number in 1-5.
+      ratingValue is rounded to 1 decimal, as the star row shows it ("4.8").
+    - `review` only for items with an author, a rating in 1-5 and a body. Every
+      string goes through `| json`, so quotes, newlines and `</script>` are
+      escaped and the result stays valid JSON.
+
+  @param {object} product - The product whose structured data is output
+
+  @example
+  {%- render 'product-review-structured-data', product: product -%}
+{%- enddoc -%}
+
+{%- capture shopify_sd -%}{{- product | structured_data -}}{%- endcapture -%}
+
+{%- liquid
+  assign rating_data = product.metafields.wave_reviews.page_rating.value
+  assign extra = ''
+
+  if rating_data != blank
+    assign rating_count = rating_data.count | default: 0 | plus: 0
+    assign rating_average = rating_data.average | default: 0 | times: 1.0
+    if rating_count >= 1 and rating_average >= 1 and rating_average <= 5
+      assign rating_value = rating_average | round: 1
+      capture extra
+        echo ',"aggregateRating":{"@type":"AggregateRating","ratingValue":'
+        echo rating_value | json
+        echo ',"reviewCount":'
+        echo rating_count | json
+        echo ',"bestRating":5,"worstRating":1}'
+      endcapture
+    endif
+
+    assign review_items = ''
+    for item in rating_data.reviews limit: 3
+      assign item_author = item.author | strip
+      assign item_body = item.body | strip
+      assign item_rating = item.rating | default: 0 | plus: 0
+      if item_author == blank or item_body == blank or item_rating < 1 or item_rating > 5
+        continue
+      endif
+      capture review_item
+        echo '{"@type":"Review","author":{"@type":"Person","name":'
+        echo item_author | json
+        echo '}'
+        if item.date != blank
+          echo ',"datePublished":'
+          echo item.date | json
+        endif
+        echo ',"reviewBody":'
+        echo item_body | json
+        echo ',"reviewRating":{"@type":"Rating","ratingValue":'
+        echo item_rating | json
+        echo ',"bestRating":5,"worstRating":1}}'
+      endcapture
+      if review_items != blank
+        assign review_items = review_items | append: ','
+      endif
+      assign review_items = review_items | append: review_item
+    endfor
+    if review_items != blank
+      assign extra = extra | append: ',"review":[' | append: review_items | append: ']'
+    endif
+  endif
+
+  assign sd_trimmed = shopify_sd | strip
+  assign sd_last = sd_trimmed | slice: -1
+  if extra != blank and sd_last == '}'
+    assign sd_head_size = sd_trimmed | size | minus: 1
+    echo sd_trimmed | slice: 0, sd_head_size | append: extra | append: '}'
+  else
+    echo shopify_sd
+  endif
+-%}
