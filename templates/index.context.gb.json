@@ -57,7 +57,7 @@
             "image_tablet": "shopify://shop_images/Tablet_9.jpg",
             "image_mobile": "shopify://shop_images/Mobile_10.jpg",
             "heading": "Bored of the usual gifts? <br>Get a Board!",
-            "heading_size": "title-md",
+            "heading_size": "title-sm",
             "heading_tag": "h1",
             "secondary_heading": "Give them a paddleboard and a whole new year of adventures to look forward to.",
             "secondary_heading_size": "title-xxs",
