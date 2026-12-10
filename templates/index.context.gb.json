@@ -53,9 +53,9 @@
         "image_bAHz74": {
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/SUP.jpg",
-            "image_tablet": "shopify://shop_images/Tablet_3.jpg",
-            "image_mobile": "shopify://shop_images/Mobile_6_8d108281-11e8-4b3a-a6bc-3f5bc737ddb8.jpg",
+            "image": "shopify://shop_images/Carousel_Home_page_2_7.jpg",
+            "image_tablet": "shopify://shop_images/Tablet_2_2.jpg",
+            "image_mobile": "shopify://shop_images/Mobile_2_2.jpg",
             "heading": "Give the gift of adventure.",
             "heading_size": "title-lg tracking-heading",
             "heading_tag": "h1",
@@ -64,7 +64,7 @@
             "secondary_heading_weight": "font-medium",
             "button_position": "below",
             "button_label": "Shop Now",
-            "button_link": "shopify://collections/sup-range",
+            "button_link": "shopify://collections/kayak-and-canoe-range",
             "button_style": "primary",
             "button_icon": false
           }
@@ -72,17 +72,17 @@
         "image_rC3mcC": {
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/SUP2.jpg",
-            "image_tablet": "shopify://shop_images/Tablet_4.jpg",
-            "image_mobile": "shopify://shop_images/Mobile_7_fdec2517-db47-408f-9e62-3ced46872830.jpg",
-            "heading": "A board for every paddler.",
+            "image": "shopify://shop_images/Carousel_Home_page_16.jpg",
+            "image_tablet": "shopify://shop_images/Tablet_9.jpg",
+            "image_mobile": "shopify://shop_images/Mobile_10.jpg",
+            "heading": "Bored of the usual gifts? Get a Board!",
             "heading_size": "title-lg tracking-heading",
             "heading_tag": "h1",
-            "secondary_heading": "From first floats to full-day adventures - discover the board for you.",
+            "secondary_heading": "Give them a paddleboard and a whole new year of adventures to look forward to.",
             "secondary_heading_size": "title-xxs",
             "secondary_heading_weight": "font-medium",
             "button_position": "below",
-            "button_label": "Discover Now",
+            "button_label": "Shop Now",
             "button_link": "shopify://collections/sup-range"
           }
         }
@@ -91,8 +91,8 @@
         "slide-2",
         "image_UPWkm3",
         "image_e6Nny7",
-        "image_bAHz74",
-        "image_rC3mcC"
+        "image_rC3mcC",
+        "image_bAHz74"
       ]
     },
     "featured-product": {
