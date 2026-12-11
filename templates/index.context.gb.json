@@ -21,15 +21,15 @@
         "image_bAHz74": {
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_z5gl3bz5gl3bz5gl.jpg",
+            "image": "shopify://shop_images/Gemini_Generated_Image_ysljnsysljnsyslj.jpg",
             "image_tablet": "shopify://shop_images/Gemini_Generated_Image_y560vqy560vqy560.jpg",
             "image_mobile": "shopify://shop_images/Gemini_Generated_Image_ktmlpoktmlpoktml.jpg",
             "heading": "<span style=\"display:block; font-weight:800; font-size:1.25em; line-height:1.05;\">Ditch the hand pump.</span><span style=\"display:block; font-weight:500; font-size:0.5em; line-height:1.3; margin-top:0.4em; opacity:0.9;\">Save 15% off Electric Pumps</span>",
             "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h1",
             "button_label": "Shop Now",
             "button_link": "",
-            "button_icon": false,
-            "heading_tag": "h1"
+            "button_icon": false
           }
         },
         "image_rC3mcC": {
