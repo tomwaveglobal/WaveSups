@@ -40,14 +40,15 @@
           }
         },
         "image_e6Nny7": {
-          "disabled": true,
+          "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/Hopper_Small-but-mighty_Sept26-1.jpg",
-            "image_tablet": "shopify://shop_images/Hopper_Small-but-mighty_Sept26-2.jpg",
-            "image_mobile": "shopify://shop_images/Hopper_Small-but-mighty_Sept26-3.jpg",
-            "heading": "‎",
-            "button_label": "Buy Now",
-            "button_link": "shopify://products/hopper-3"
+            "image": "shopify://shop_images/Gemini_Generated_Image_ysljnsysljnsyslj.jpg",
+            "image_tablet": "shopify://shop_images/Gemini_Generated_Image_y560vqy560vqy560.jpg",
+            "image_mobile": "shopify://shop_images/Gemini_Generated_Image_ktmlpoktmlpoktml.jpg",
+            "heading": "<span style=\"display:block; font-weight:800; font-size:1.25em; line-height:1.05;\">Ditch the hand pump.</span><span style=\"display:block; font-weight:500; font-size:0.5em; line-height:1.3; margin-top:0.4em; opacity:0.9;\">Save 15% off Electric Pumps</span>",
+            "button_label": "Shop Now",
+            "button_link": "https://wavesupboards.com/en-gb/products/electric-pump-for-sup-kayak-20psi-black-orange",
+            "heading_size": "title-md"
           }
         },
         "image_rC3mcC": {
