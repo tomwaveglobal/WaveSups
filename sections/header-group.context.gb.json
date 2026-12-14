@@ -26,15 +26,17 @@
           }
         },
         "announcement_mnCMPh": {
-          "disabled": true,
+          "disabled": false,
           "settings": {
-            "icon": "none",
-            "text": ""
+            "icon": "sale",
+            "text": "<em><strong>Save 15%</strong></em> off electric pumps",
+            "link": "https://wavesupboards.com/en-gb/products/electric-pump-for-sup-kayak-20psi-black-orange",
+            "text_mobile": "&nbsp;<em><strong>Save 15%</strong></em> off electric pumps&nbsp;"
           }
         },
         "announcement-1": {
           "settings": {
-            "text": "Pay in 3 on all<em><strong> Wave 3.0 </strong></em>"
+            "text": "Pay in 3 on all<em><strong> Wave 3.0&nbsp;</strong></em>"
           }
         }
       },
