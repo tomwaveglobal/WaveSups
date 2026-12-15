@@ -21,7 +21,7 @@
           endif
           echo '.&nbsp;'
         endif
-        echo powered_by_link
+        # powered_by_link removed: its text is blanked in locales (shopify.online_store.powered_by_shopify = " "), so it rendered an empty link on every page (Semrush "links with no anchor text").
       -%}
       {%- if section.settings.show_policy -%}
         <ul class="flex flex-wrap gap-3 justify-center lg:justify-start">
