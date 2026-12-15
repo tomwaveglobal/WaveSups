@@ -51,6 +51,7 @@
       
       render 'css-variables'
       echo 'theme.css' | asset_url | stylesheet_tag: preload: true
+      echo 'wave-card-rating.css' | asset_url | stylesheet_tag
 
       assign wave_help = false
       if request.page_type == 'page'
@@ -92,6 +93,7 @@
 
     <script src="{{ 'vendor.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'wave-card-rating.js' | asset_url }}" defer="defer"></script>
 
     {%- if settings.enable_tab_attention -%}
       <script src="{{ 'tab-attention.js' | asset_url }}" defer="defer"></script>
