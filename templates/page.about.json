@@ -47,7 +47,7 @@
           "settings": {
             "heading": "Made to get you on the water, not tie you up on the shore.",
             "heading_size": "title-xl tracking-heading",
-            "heading_tag": "h2",
+            "heading_tag": "h1",
             "highlighted_text": "none",
             "highlighted_scribble": "circle",
             "highlighted_reveal": false
