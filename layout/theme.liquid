@@ -42,8 +42,30 @@
       {%- endif -%}
     </title>
 
-    {%- if page_description -%}
-      <meta name="description" content="{{ page_description | escape }}">
+    {%- liquid
+      assign meta_description = page_description
+      if meta_description == blank and request.page_type == 'policy'
+        assign policy_handle = request.path | split: '/' | last
+        case policy_handle
+          when 'terms-of-service'
+            assign meta_description = 'The terms of service for shopping with Wave Sups: using our website, placing orders, payments and your rights as a customer.'
+          when 'refund-policy'
+            assign meta_description = 'Wave Sups returns and refunds: your right to cancel, how to return a board or accessory, and how and when your refund is processed.'
+          when 'shipping-policy'
+            assign meta_description = 'Delivery options, timescales and costs for Wave paddleboards, kayaks and accessories, in the UK and abroad.'
+          when 'privacy-policy'
+            assign meta_description = 'How Wave Sups collects, uses and protects your personal information when you visit our website or shop with us.'
+          when 'subscription-policy'
+            assign meta_description = 'How to change or cancel a Wave Sups pre-order, subscription or try-before-you-buy purchase.'
+          when 'contact-information'
+            assign meta_description = 'Wave Sups contact information: our registered business address, company number and VAT number.'
+          else
+            assign meta_description = page_title | append: ' for shopping with Wave Sups.'
+        endcase
+      endif
+    -%}
+    {%- if meta_description != blank -%}
+      <meta name="description" content="{{ meta_description | escape }}">
     {%- endif -%}
 
     {%- liquid
