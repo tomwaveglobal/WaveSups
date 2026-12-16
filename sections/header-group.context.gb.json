@@ -29,9 +29,9 @@
           "disabled": false,
           "settings": {
             "icon": "sale",
-            "text": "<em><strong>Save 15%</strong></em> off electric pumps",
+            "text": "Get <em><strong>15% off</strong></em> an electric pump",
             "link": "https://wavesupboards.com/en-gb/products/electric-pump-for-sup-kayak-20psi-black-orange",
-            "text_mobile": "&nbsp;<em><strong>Save 15%</strong></em> off electric pumps&nbsp;"
+            "text_mobile": "&nbsp;Get<em><strong> 15% off</strong></em> an electric pump"
           }
         },
         "announcement-1": {
