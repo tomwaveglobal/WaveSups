@@ -57,7 +57,7 @@
             "image": "shopify://shop_images/Carousel_Home_page_16.jpg",
             "image_tablet": "shopify://shop_images/Tablet_9.jpg",
             "image_mobile": "shopify://shop_images/Mobile_10_34c6827c-b104-4a04-859f-97afed8a631a.jpg",
-            "heading": "Bored of the usual gifts? Get a Board!",
+            "heading": "Bored of the usual gifts? Get a Board!<span style=\"display:block; margin-top:0.25em;\">Up to 35% off.</span>",
             "heading_size": "title-md",
             "heading_tag": "h2",
             "secondary_heading": "Give them a paddleboard and a whole new year of adventures to look forward to.",
