@@ -10,7 +10,7 @@
   assign collection = section.settings.collection
   assign products = section.settings.products | default: collection.products
 -%}
-<div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}">
+<div class="section section--padding{% if section.settings.cart_visibility != blank and section.settings.cart_visibility != 'always' %} bag-show--{{ section.settings.cart_visibility }}{% endif %}{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}">
   <div class="page-width{% if section.settings.full_width %} page-width--full{% endif %} relative">
     {%- capture view_all -%}
       {%- if section.settings.show_view_all and collection != blank and section.settings.product_limit < collection.all_products_count -%}
@@ -461,6 +461,18 @@
       "id": "rounded",
       "default": false,
       "label": "t:sections.global.settings.rounded.label"
+    },
+    {
+      "type": "select",
+      "id": "cart_visibility",
+      "label": "On the bag page, show",
+      "options": [
+        { "value": "always", "label": "Always" },
+        { "value": "empty", "label": "Only when the bag is empty" },
+        { "value": "empty_no_history", "label": "When the bag is empty, if nothing viewed" }
+      ],
+      "default": "always",
+      "info": "Only applies on the bag page. 'If nothing viewed' hides this when the Recently viewed section has products to show."
     }
   ],
   "presets": [
