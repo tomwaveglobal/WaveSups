@@ -38,9 +38,22 @@
           "settings": {
             "text": "Pay in 3 on all<em><strong> Wave 3.0&nbsp;</strong></em>"
           }
+        },
+        "announcement_xmas26": {
+          "type": "announcement",
+          "settings": {
+            "icon": "none",
+            "text": "<em><strong>Order by 6pm today</strong></em> for Christmas delivery. In stock, excl. 2-day areas",
+            "link": "",
+            "hide_icon_mobile": true,
+            "text_mobile": "<em><strong>Order by 6pm today</strong></em> for Christmas delivery. In stock, excl. 2-day areas",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
         }
       },
       "block_order": [
+        "announcement_xmas26",
         "announcement-2",
         "announcement_mnCMPh",
         "announcement-1"
