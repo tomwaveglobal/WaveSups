@@ -1,0 +1,52 @@
+{%- doc -%}
+  Outputs the product's JSON-LD: Shopify's `product | structured_data`, with each
+  on-sale variant's compare-at ("was") price added for Google.
+
+  Why (2026-12-22, same change as WaveSpas PR #162):
+    Shopify's output only carries each variant's selling price, so the
+    compare-at price shoppers see struck through on the page never reached
+    Google. For every variant whose compare-at price is above its price, this
+    snippet adds, inside that variant's own Offer:
+      "priceSpecification":{"@type":"UnitPriceSpecification",
+        "priceType":"https://schema.org/StrikethroughPrice",
+        "price":"349.99","priceCurrency":"GBP"}
+    Prices and currency come from the market the page is viewed in, the same
+    figures the price block shows. It is inserted right after the Offer's
+    `?variant=<id>#offer","@type":"Offer"` marker in Shopify's output; a variant
+    whose marker is not found (a future Shopify change) is left untouched, and a
+    product with no variant on sale prints exactly what Shopify prints.
+
+  @param {object} product - The product whose structured data is output
+
+  @example
+  {%- render 'product-structured-data', product: product -%}
+{%- enddoc -%}
+
+{%- capture shopify_sd -%}{{- product | structured_data -}}{%- endcapture -%}
+
+{%- liquid
+  assign sd = shopify_sd
+  assign was_currency = cart.currency.iso_code
+  for variant in product.variants
+    unless variant.compare_at_price > variant.price
+      continue
+    endunless
+    assign offer_marker = '?variant=' | append: variant.id | append: '#offer","@type":"Offer"'
+    unless sd contains offer_marker
+      continue
+    endunless
+    assign was_major = variant.compare_at_price | divided_by: 100
+    assign was_minor = variant.compare_at_price | modulo: 100 | prepend: '0' | slice: -2, 2
+    capture offer_with_was
+      echo offer_marker
+      echo ',"priceSpecification":{"@type":"UnitPriceSpecification","priceType":"https:\/\/schema.org\/StrikethroughPrice","price":"'
+      echo was_major | append: '.' | append: was_minor
+      echo '","priceCurrency":'
+      echo was_currency | json
+      echo '}'
+    endcapture
+    assign sd = sd | replace: offer_marker, offer_with_was
+  endfor
+
+  echo sd
+-%}
