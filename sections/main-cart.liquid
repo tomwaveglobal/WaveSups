@@ -1079,11 +1079,29 @@
       </p>
     </div>
 
-    <div class="empty-state grid items-center justify-center text-center gap-7d5 md:gap-14">
+    {%- liquid
+      assign empty_icon = section.settings.empty_icon | default: 'empty'
+      assign empty_heading_size = section.settings.empty_heading_size | default: 'default'
+      assign empty_spacing = section.settings.empty_spacing | default: 'default'
+    -%}
+    <div class="empty-state empty-state--{{ empty_heading_size }} empty-state--spacing-{{ empty_spacing }} grid items-center justify-center text-center gap-7d5 md:gap-14">
       <div class="flex flex-col items-center gap-5 md:gap-10">
-        {%- render 'icon', icon: 'empty', size: 'xxxl' -%}
+        {%- if empty_icon == 'bag' -%}
+          <span class="empty-state__icon flex items-center justify-center">{%- render 'icon', icon: 'cart' -%}</span>
+        {%- elsif empty_icon == 'empty' -%}
+          {%- render 'icon', icon: 'empty', size: 'xxxl' -%}
+        {%- endif -%}
         <div class="grid gap-5">
-          <p class="heading leading-none tracking-tight">{{ 'cart.general.empty' | t }}</p>
+          <p class="heading leading-none tracking-tight{% if empty_heading_size != 'default' %} {{ empty_heading_size }}{% endif %}">
+            {%- if section.settings.empty_heading != blank -%}
+              {{- section.settings.empty_heading | escape -}}
+            {%- else -%}
+              {{- 'cart.general.empty' | t -}}
+            {%- endif -%}
+          </p>
+          {%- if section.settings.empty_text != blank -%}
+            <p class="empty-state__text">{{ section.settings.empty_text }}</p>
+          {%- endif -%}
         </div>
       </div>
       <a class="empty-state__link button button--primary button--fixed" href="{{ routes.all_products_collection_url }}" is="hover-link">
@@ -2683,6 +2701,54 @@
       "id": "rounded",
       "default": false,
       "label": "t:sections.global.settings.rounded.label"
+    },
+    {
+      "type": "header",
+      "content": "Empty bag"
+    },
+    {
+      "type": "select",
+      "id": "empty_icon",
+      "label": "Icon",
+      "options": [
+        { "value": "empty", "label": "Sad face" },
+        { "value": "bag", "label": "Bag" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "empty"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Heading",
+      "info": "Leave blank for the standard 'Your bag is currently empty.'"
+    },
+    {
+      "type": "select",
+      "id": "empty_heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "default", "label": "Extra large" },
+        { "value": "title-lg", "label": "Large" },
+        { "value": "title-md", "label": "Medium" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "empty_text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "empty_spacing",
+      "label": "Space above and below",
+      "options": [
+        { "value": "default", "label": "Large" },
+        { "value": "compact", "label": "Compact" }
+      ],
+      "default": "default",
+      "info": "Use Compact when sections below are set to show only when the bag is empty."
     }
   ],
   "blocks": [

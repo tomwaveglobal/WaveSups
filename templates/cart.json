@@ -54,7 +54,12 @@
         "padding_bottom": 60,
         "divider": false,
         "full_width": false,
-        "rounded": false
+        "rounded": false,
+        "empty_icon": "bag",
+        "empty_heading": "Your bag is empty",
+        "empty_heading_size": "title-lg",
+        "empty_text": "Not sure where to start? Explore the range below.",
+        "empty_spacing": "compact"
       }
     },
     "recently-viewed": {
@@ -88,10 +93,120 @@
         "full_width": false,
         "rounded": false
       }
+    },
+    "empty_shop_by_range": {
+      "type": "collection-list",
+      "blocks": {
+        "paddleboards": {
+          "type": "collection",
+          "settings": {
+            "collection": "sup-range",
+            "image": "shopify://shop_images/New_SUPs_Homepage.png",
+            "title": "Paddleboards",
+            "description": "",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "kayaks": {
+          "type": "collection",
+          "settings": {
+            "collection": "kayak-and-canoe-range",
+            "image": "shopify://shop_images/Kayaks_Homepage.png",
+            "title": "Kayaks",
+            "description": "",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "accessories": {
+          "type": "collection",
+          "settings": {
+            "collection": "sup-accessories",
+            "image": "shopify://shop_images/Recon_Package_Collage_3.png",
+            "title": "Accessories",
+            "description": "",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "robes": {
+          "type": "collection",
+          "settings": {
+            "collection": "robes",
+            "image": "shopify://shop_images/robes_1.png",
+            "title": "Robes",
+            "description": "",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "paddleboards",
+        "kayaks",
+        "accessories",
+        "robes"
+      ],
+      "settings": {
+        "card_style": "card",
+        "image_type": "collection",
+        "image_ratio": "square",
+        "show_products_count": false,
+        "show_view_all": false,
+        "columns": 4,
+        "carousel_on_desktop": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "heading": "Shop by range",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "highlighted_reveal": false,
+        "padding_top": 24,
+        "padding_bottom": 48,
+        "divider": false,
+        "full_width": false,
+        "rounded": false,
+        "cart_visibility": "empty"
+      }
+    },
+    "empty_best_sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "sup-range",
+        "product_limit": 8,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Best sellers",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "cart_visibility": "empty_no_history"
+      }
     }
   },
   "order": [
     "main",
-    "recently-viewed"
+    "empty_shop_by_range",
+    "recently-viewed",
+    "empty_best_sellers"
   ]
 }

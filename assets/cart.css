@@ -22,6 +22,50 @@
   font-size: clamp(var(--sp-8), 4vw, var(--sp-16));
 }
 
+/* Empty bag: heading size, text, icon and spacing settings (main-cart) */
+.cart .empty-state--title-lg p.heading {
+  font-size: var(--title-lg);
+}
+
+.cart .empty-state--title-md p.heading {
+  font-size: var(--title-md);
+}
+
+.cart .empty-state__text {
+  font-size: var(--fluid-base, 1rem);
+  line-height: 1.4;
+  color: rgb(var(--color-foreground) / 0.6);
+}
+
+.cart .empty-state__icon {
+  width: var(--sp-16);
+  height: var(--sp-16);
+  border-radius: 50%;
+  background: #f6f6f6;
+}
+
+.cart .empty-state__icon svg {
+  width: var(--sp-6);
+  height: var(--sp-6);
+}
+
+.cart .empty-state--spacing-compact {
+  margin-block: var(--sp-10) var(--sp-4);
+}
+
+@media screen and (min-width: 768px) {
+  .cart .empty-state--spacing-compact {
+    margin-block: var(--sp-16) var(--sp-6);
+  }
+}
+
+/* Sections set to "On the bag page, show: only when the bag is empty" */
+body:has(.cart.section:not(.is-empty)) .bag-show--empty,
+body:has(.cart.section:not(.is-empty)) .bag-show--empty_no_history,
+body:has(.recently-section .card) .bag-show--empty_no_history {
+  display: none;
+}
+
 .cart__content {
   gap: var(--grid-gap);
 }
@@ -291,5 +335,14 @@ table.no-headings td:last-child {
 
   .cart .modal[active] .modal__container {
     --tw-translate-y: 0;
+  }
+}
+
+/* Empty bag "Shop by range" tiles: keep titles on one line in the two-up mobile grid */
+@media screen and (max-width: 767px) {
+  .bag-show--empty .media-card .heading {
+    font-size: var(--text-lg, 1.125rem);
+    overflow-wrap: normal;
+    word-break: normal;
   }
 }
