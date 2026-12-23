@@ -1560,7 +1560,7 @@
             "body_text_color": "#000000",
             "badge_icon_color": "#000000",
             "badge_text_color": "#000000",
-            "enable_rich_snippets": true,
+            "enable_rich_snippets": false,
             "show_location": true,
             "show_tab_selector": false,
             "show_dates": true,
