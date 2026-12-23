@@ -169,7 +169,7 @@
             "icon": "truck",
             "icon_image": "shopify://shop_images/delivery.svg",
             "icon_width": 30,
-            "text": "<strong>Free Next Day Delivery (Tracked)</strong>",
+            "text": "<strong>Free UK Delivery on orders over £50</strong>",
             "text_size": "text-sm"
           }
         },
@@ -394,7 +394,7 @@
           "settings": {
             "icon": "truck",
             "heading": "<em>Shipping Information</em>",
-            "text": "<p>Free next-day tracked delivery for all spas, SUPs and kayaks via DPD, with an option for Saturday delivery available for an extra £9.99. Upon dispatch, DPD will provide you with a one-hour tracking window.</p>",
+            "text": "<p>Free tracked delivery for all SUPs and kayaks via DPD, usually in 3–5 working days. Upon dispatch, DPD will provide you with a one-hour tracking window.</p>",
             "highlighted_text": "text",
             "highlighted_scribble": "circle",
             "color_text": "#171717",
