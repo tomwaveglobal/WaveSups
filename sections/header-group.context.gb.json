@@ -16,6 +16,21 @@
     "announcement-bar": {
       "settings": {},
       "blocks": {
+        "announcement_xmas26": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "text": "<em><strong>Order by 6pm today</strong></em> for Christmas. In stock, excl. 2-day areas",
+            "link": "",
+            "header-d2355f3cbc0aa472b1a7d338b48aac90": null,
+            "hide_icon_mobile": true,
+            "text_mobile": "<em><strong>6pm Xmas cut-off.</strong></em> In stock*",
+            "header-bde1379b45c98c10a320aeaa0df15671": null,
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
         "announcement-2": {
           "disabled": true,
           "settings": {
@@ -37,18 +52,6 @@
         "announcement-1": {
           "settings": {
             "text": "Pay in 3 on all<em><strong> Wave 3.0&nbsp;</strong></em>"
-          }
-        },
-        "announcement_xmas26": {
-          "type": "announcement",
-          "settings": {
-            "icon": "none",
-            "text": "<em><strong>Order by 6pm today</strong></em> for Christmas. In stock, excl. 2-day areas",
-            "link": "",
-            "hide_icon_mobile": true,
-            "text_mobile": "<em><strong>6pm Xmas cut-off.</strong></em> In stock*",
-            "highlighted_text": "text",
-            "highlighted_scribble": "circle"
           }
         }
       },
