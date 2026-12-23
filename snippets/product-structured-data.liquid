@@ -16,16 +16,50 @@
     whose marker is not found (a future Shopify change) is left untouched, and a
     product with no variant on sale prints exactly what Shopify prints.
 
+  Rating and reviews, added 2026-12-23 (replaces WaveSups PR #20):
+    A nightly CRM job (bepivotal/wave-crm everdesk:sync-review-figures, 04:45) writes
+    the figures each product page shows on REVIEWS.io, plus its three newest reviews,
+    to the product metafield wave_reviews.page_rating (json):
+      {"average": 4.874, "count": 921, "updated_at": "...",
+       "reviews": [{"author": "lee f****", "rating": 5, "date": "2026-12-17", "body": "..."}]}
+    `aggregateRating` (count >= 1, average 1-5) and `review` (items with an author, a
+    1-5 rating and a body) are added to Shopify's object, by trimming its final `}`.
+    ratingValue is rounded to 2 decimals, as the page's REVIEWS.io rating shows it
+    ("4.87 / 5.00"). REVIEWS.io's own JSON-LD (enable_rich_snippets) is off.
+
+  Variant descriptions, added 2026-12-23:
+    Each variant Product in `hasVariant` gets "description": the product's SEO meta
+    description (global.description_tag), else the first 30 words of its description.
+
   @param {object} product - The product whose structured data is output
+  @param {boolean} [reviews] - false leaves out the rating and reviews (for sections
+    that show no rating, e.g. the featured product section). Default true.
 
   @example
   {%- render 'product-structured-data', product: product -%}
+  {%- render 'product-structured-data', product: product, reviews: false -%}
 {%- enddoc -%}
 
 {%- capture shopify_sd -%}{{- product | structured_data -}}{%- endcapture -%}
 
 {%- liquid
   assign sd = shopify_sd
+
+  assign variant_description = product.metafields.global.description_tag.value | default: product.metafields.global.description_tag | strip
+  if variant_description == blank
+    assign variant_description = product.description | strip_html | strip_newlines | truncatewords: 30 | strip
+  endif
+  if variant_description != blank
+    assign variant_description_json = variant_description | json
+    for variant in product.variants
+      assign variant_marker = '?variant=' | append: variant.id | append: '#variant","@type":"Product"'
+      if sd contains variant_marker
+        assign variant_with_description = variant_marker | append: ',"description":' | append: variant_description_json
+        assign sd = sd | replace: variant_marker, variant_with_description
+      endif
+    endfor
+  endif
+
   assign was_currency = cart.currency.iso_code
   for variant in product.variants
     unless variant.compare_at_price > variant.price
@@ -48,5 +82,60 @@
     assign sd = sd | replace: offer_marker, offer_with_was
   endfor
 
-  echo sd
+  assign extra = ''
+  assign rating_data = product.metafields.wave_reviews.page_rating.value
+  if rating_data != blank and reviews != false
+    assign rating_count = rating_data.count | default: 0 | plus: 0
+    assign rating_average = rating_data.average | default: 0 | times: 1.0
+    if rating_count >= 1 and rating_average >= 1 and rating_average <= 5
+      assign rating_value = rating_average | round: 2
+      capture extra
+        echo ',"aggregateRating":{"@type":"AggregateRating","ratingValue":'
+        echo rating_value | json
+        echo ',"reviewCount":'
+        echo rating_count | json
+        echo ',"bestRating":5,"worstRating":1}'
+      endcapture
+    endif
+
+    assign review_items = ''
+    for item in rating_data.reviews limit: 3
+      assign item_author = item.author | strip
+      assign item_body = item.body | strip
+      assign item_rating = item.rating | default: 0 | plus: 0
+      if item_author == blank or item_body == blank or item_rating < 1 or item_rating > 5
+        continue
+      endif
+      capture review_item
+        echo '{"@type":"Review","author":{"@type":"Person","name":'
+        echo item_author | json
+        echo '}'
+        if item.date != blank
+          echo ',"datePublished":'
+          echo item.date | json
+        endif
+        echo ',"reviewBody":'
+        echo item_body | json
+        echo ',"reviewRating":{"@type":"Rating","ratingValue":'
+        echo item_rating | json
+        echo ',"bestRating":5,"worstRating":1}}'
+      endcapture
+      if review_items != blank
+        assign review_items = review_items | append: ','
+      endif
+      assign review_items = review_items | append: review_item
+    endfor
+    if review_items != blank
+      assign extra = extra | append: ',"review":[' | append: review_items | append: ']'
+    endif
+  endif
+
+  assign sd_trimmed = sd | strip
+  assign sd_last = sd_trimmed | slice: -1
+  if extra != blank and sd_last == '}'
+    assign sd_head_size = sd_trimmed | size | minus: 1
+    echo sd_trimmed | slice: 0, sd_head_size | append: extra | append: '}'
+  else
+    echo sd
+  endif
 -%}
