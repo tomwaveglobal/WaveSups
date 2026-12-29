@@ -7,6 +7,24 @@
     --color-transparent: {{ section.settings.transparent_color_text.rgb }};
     --color-localization: {{ section.settings.color_localization.rgb }};
   }
+
+  /* Keep the desktop menu on one row. Each item carries 20px padding either side (the pill hover
+     background), so below ~1380px wide the menu items no longer fit and the last one wrapped onto a
+     second line. Between 1024px (where the burger menu takes over) and 1380px the padding now
+     shrinks smoothly from 20px to 8px, and the row is never allowed to wrap. */
+  #shopify-section-{{ section.id }} .header__menu > ul {
+    flex-wrap: nowrap;
+  }
+  #shopify-section-{{ section.id }} .header__menu > ul .menu__item {
+    white-space: nowrap;
+  }
+  @media screen and (min-width: 1024px) and (max-width: 1379px) {
+    #shopify-section-{{ section.id }} .header__menu > ul .menu__item,
+    #shopify-section-{{ section.id }} .header__menu > ul .menu__item .btn-duplicate {
+      padding-left: clamp(8px, calc(3.57vw - 28.6px), 20px);
+      padding-right: clamp(8px, calc(3.57vw - 28.6px), 20px);
+    }
+  }
 </style>
 
 {%- liquid
