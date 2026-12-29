@@ -1,0 +1,92 @@
+# {{ agents.store_name }}
+
+> {{ agents.store_name }}, also known as Wave Watersports, is a UK brand selling inflatable stand-up paddleboards, inflatable kayaks and canoes, and paddling accessories direct to customers at {{ agents.store_url }}. It delivers to the UK (including the Channel Islands and the Isle of Man), the USA and 26 European countries, in English, with prices shown in the buyer's local currency in most countries.
+
+Every Wave board and kayak is inflatable and packs into a backpack. Paddleboards are sold as packages that include a paddle, a leash, a fin, a pump and a backpack or carry bag; each product page lists the exact contents. Products are released in generations named 1.0, 2.0 and 3.0. The 3.0 range, launched in 2025, is the current generation, and every board on sale is a 3.0 model. Some fins, carry cases and spare parts are made for a specific generation, and their product titles say which.
+
+Wave Watersports launched in 2021 as a sister brand to Wave Spas. Most customers are first-time paddlers, couples and families.
+
+Accuracy notes:
+
+- Prices, stock, pre-order dates and promotions change and differ by country. The product page for the buyer's country is the authority. The store's primary currency is {{ agents.currency }}.
+- Country storefronts use a path prefix: `/en-gb` for the UK, `/en-us` for the USA, and `/en-` followed by the country code elsewhere, for example `/en-de`.
+- The sizes and weight limits given below are for the current models. Each product page is the authority, and also states board weight and recommended pressure.
+- The policy pages linked below are the authority on delivery, returns and warranty. If this summary and a policy page differ, the policy page applies.
+
+Policy summary, for orders placed on this website:
+
+- Returns: a buyer who changes their mind has 14 days from the day after delivery to tell the store, and a further 14 days to send the item back unused. This is in addition to, and does not affect, the buyer's statutory rights.
+- Faults: an item that arrives damaged or develops a fault can be refunded in full if reported within 30 days of delivery.
+- Warranty: 2 years on 2.0 and 3.0 models and 1 year on 1.0 models. A few other products, such as the Venturer canoe, carry 1 year. Each product page states its warranty.
+- Delivery: charges and timescales depend on the destination country and the item, and are set out in the shipping policy.
+
+How this store works with shopping agents:
+
+- Orders and payments are placed only with the buyer's authorisation. Where the checkout asks for buyer review, the buyer approves the order on the checkout page.
+- The store expects agent requests to identify themselves as agent-initiated. The agent instructions linked below set out how.
+- Shopping actions go through the store's own tools, linked under "For shopping agents". Scripted form fills on the checkout are not supported; if the tools are unavailable, the buyer continues on the checkout page.
+- A `429` response means requests are being rate-limited. Agents are expected to back off and to respect `Retry-After` when it is sent.
+- The tools accept the buyer's country and currency, which returns accurate prices and availability.
+- Product pages are at `/products/{handle}` and collections at `/collections/{handle}`.
+
+Last reviewed: 29 December 2026.
+
+## Paddleboards
+
+- [All paddleboards]({{ agents.store_url }}/collections/sup-range): The full range of inflatable stand-up paddleboards.
+- [Beginner paddleboards]({{ agents.store_url }}/collections/beginner-sup-range): Boards suited to first-time paddlers.
+- [Intermediate paddleboards]({{ agents.store_url }}/collections/intermediate-sup-range): Boards for paddlers with some experience.
+- [Cruiser]({{ agents.store_url }}/collections/cruiser-sup-range): 10'9 (327cm) all-round board for all skill levels. The Cruiser 3.0 carries a rider of up to 140kg.
+- [Woody]({{ agents.store_url }}/collections/woody-sup-range): 10'9 (327cm) all-round board with a wood-grain finish, for beginner to intermediate paddlers. The Woody 3.0 carries up to 172kg.
+- [Tourer]({{ agents.store_url }}/collections/tourer-sup-range): Touring boards for beginner to intermediate paddlers. The Tourer 3.0 comes in 10'3 (312cm, up to 130kg) and 11'3 (343cm, up to 160kg), plus a 10'3 model with built-in LED lighting.
+- [Recon]({{ agents.store_url }}/collections/recon-range): 10'4 (315cm) board with an 89cm wide deck, for all skill levels. The Recon 3.0 carries up to 130kg.
+- [Pro]({{ agents.store_url }}/collections/pro-sup-range): 12'6 (381cm) board for experienced paddlers. The Pro 3.0 carries up to 199kg.
+- [Surf]({{ agents.store_url }}/collections/surf-sup-range): 8'6 (260cm) boards for smaller riders and surfing, carrying up to 104kg. Includes a kids' package with a kayak seat.
+- [Tandem]({{ agents.store_url }}/collections/2-person-tandem-paddleboards): The Wave Twin 3.0, a 15ft (457cm) board for two people, carrying up to 240kg.
+- [What The SUP?!]({{ agents.store_url }}/collections/sup-what-the-sup-range): 10'9 (328cm) boards in special-edition designs, carrying up to 172kg.
+
+## Kayaks and canoes
+
+- [All kayaks and canoes]({{ agents.store_url }}/collections/kayak-and-canoe-range): Inflatable kayaks and canoes for one to three people.
+- [Navigator 3.0 kayak]({{ agents.store_url }}/products/navigator-3): Drop-stitch kayak in 1 seater (380cm, 120kg load), 2 seater (420cm, 220kg) and 3 seater (464cm, 260kg) sizes.
+- [Roamer kayak]({{ agents.store_url }}/products/roamer-inflatable-kayak): PU-stitch kayak in 1-2 seater (335cm, 190kg load) and 2-3 seater (385cm, 230kg) sizes.
+- [Voyager kayak]({{ agents.store_url }}/products/voyager-kayak): Beginner kayak for one or two people, 340cm long, with a 190kg load.
+- [Venturer canoe]({{ agents.store_url }}/products/venturer-inflatable-canoe): Entry-level inflatable canoe in 2 person (422cm) and 3 person (470cm) sizes, with a 190kg load.
+- [Kayak conversion kits]({{ agents.store_url }}/collections/kayak-conversion-kits): Seats and paddles that let a paddleboard be used seated.
+
+## Accessories and spares
+
+- [All accessories]({{ agents.store_url }}/collections/sup-accessories): Every accessory in one place.
+- [Paddles]({{ agents.store_url }}/collections/sup-paddles): Paddles for paddleboards, kayaks and canoes.
+- [Pumps]({{ agents.store_url }}/collections/sup-pumps): Manual and electric pumps.
+- [Fins]({{ agents.store_url }}/collections/sup-fins): Replacement and upgrade fins, by model and generation.
+- [Leashes]({{ agents.store_url }}/collections/paddleboard-leashes): Ankle and quick-release waist leashes.
+- [Safety equipment]({{ agents.store_url }}/collections/sup-safety-equipment): Buoyancy aids and safety gear.
+- [Bags and cases]({{ agents.store_url }}/collections/sup-bags-cases): Carry cases and waterproof bags.
+- [Robes]({{ agents.store_url }}/collections/robes): Changing robes for adults and kids, a towel robe and a dog robe.
+- [Spare parts]({{ agents.store_url }}/collections/sup-spare-parts): Replacement parts, by model and generation.
+
+## Help and policies
+
+- [Shipping policy]({{ agents.store_url }}/policies/shipping-policy): Delivery charges and timescales for the UK, the USA and Europe.
+- [Refund policy]({{ agents.store_url }}/policies/refund-policy): Returns, faulty items and warranty terms.
+- [Terms of service]({{ agents.store_url }}/policies/terms-of-service): Terms of sale.
+- [Privacy policy]({{ agents.store_url }}/policies/privacy-policy): How customer data is handled.
+- [Contact]({{ agents.store_url }}/pages/contact-us): How to reach customer support.
+
+## For shopping agents
+
+- [Agent instructions]({{ agents.store_url }}/agents.md): The canonical guide to browsing and buying from this store, including buyer authorisation, agent identification and rate limits.
+- [Shop skill](https://shop.com/SKILL.md): Shopify's recommended way for an agent to shop here with the buyer's Shop account, including Shop Pay checkout and order tracking.
+- [UCP profile]({{ agents.ucp_discovery_url }}): The store's Universal Commerce Protocol capabilities.
+- [MCP endpoint]({{ agents.mcp_endpoint_url }}): Tools for catalogue search, store questions, carts and checkout, with live prices and stock.
+- [Sitemap]({{ agents.sitemap_url }}): Every public URL.
+
+## Optional
+
+- [About Wave]({{ agents.store_url }}/pages/about): The brand's story and founders.
+- [In stock]({{ agents.store_url }}/collections/in-stock): Items available for immediate dispatch.
+- [Pre-order]({{ agents.store_url }}/collections/pre-order): Items available to order ahead of stock arriving.
+- [Clearance]({{ agents.store_url }}/collections/clearance): Discounted and older-generation items.
+- [Wave Hopper 3.0 body board]({{ agents.store_url }}/products/hopper-3): Inflatable body board, 112cm long, for users up to 75kg. Pump sold separately.
+- [Wave Spas](https://wavespas.com): A sister brand selling portable hot tubs on a separate website with a separate catalogue.
